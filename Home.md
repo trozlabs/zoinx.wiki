@@ -10,3 +10,9 @@ Why use Zoinx:
 * Built in configuration for role based security
 * Event driven using Kafka by default
 * Built in CLI
+
+### Built With
+Zoinx is based in NodeJS with MongoDB as the main datastore. It does not support using any SQL based datastore for the primary datastore.<br/>
+It is of course possible to add connectivity to any SQL datastore but that is a per-project decision.
+
+Zoinx is event driven out of the box. To support an event driven architecture, Kafka is used to produce and consume messages. Kafka is more than pub/sub messaging but Zoinx does not dictate how it can be used but sets up the basic functionality inside of Docker.
