@@ -21,7 +21,7 @@ Zoinx is event driven out of the box. To support an event driven architecture, K
 ***
 
 ## Optional Tools
-- [Docker Desktop](https://www.docker.com/products/docker-desktop/) Installer
+- <a href="https://www.docker.com/products/docker-desktop/" target="_blank>Docker Desktop Installer</a>
 - [Compass](https://www.mongodb.com/products/compass): MongoDB Client
 - [Insomnia](https://insomnia.rest/download) REST Client
 - [Postman](https://www.postman.com/downloads/) REST Client
