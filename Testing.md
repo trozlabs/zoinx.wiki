@@ -1,9 +1,25 @@
 Testing is a bit of a hot button topic and generates a lot of zealotry and toxicity in the industry. Because we didn't agree with or outright rejected some of the current practices, we made our own approach. These pages will layout what is available and how to use and configure the testing system. If a developer follows these patterns and approaches, the results seen will surprise most that have done testing in software development.
 
-What is a generic description of the purpose of software testing?
+What is a generic description of the purpose for software testing?
 > The purpose of software testing is to ensure the delivery of a high-quality, reliable, and efficient software product. It is a systematic and disciplined approach that aims to identify and rectify defects, errors, and potential issues within the software during its development lifecycle. The primary goals of software testing are to validate the software’s functionality, enhance its performance, and improve the overall user experience.
 
+There are many ways to do testing and while it's a simpleton argument to state any one particular approach is right or wrong. With that said, some approaches are painful, slow, rigid, etc. Just because something can be automated doesn't mean it's any less cumbersome or painful for developers. 
 
+Are we writing software to accomplish a task or are we writing tests to validate the software? There are plenty of people that would fall into either of those categories and yet they are both correct. The tests mean nothing and are worthless if the software being tested isn't useful but the software could be so unstable that it isn't useful. We don't write software to satisfy tests but rather write tests validate the software. While this should seem obvious, there are plenty of zealots who can only see one part of the equation. Chicken or egg anyone?
+
+Why bring this up? Well, the testing approach presented here is not like any other on the market. While initially it might be thought to be or do similar stuff, it does but it does and provides many more features and functionality that might not be so obvious from the start. Here is a quick list of the features:
+* Configuration based
+* Powerful and flexible DSL for test configuration
+* Executes tests for input parameters and output results
+* Tests can be configured to validate data type and value, input and output
+* Unit tests are simple and data driven
+* Executes in application or via CLI
+* Executes at runtime, regardless of environment, if enabled
+* Test specific classes or class functions/methods, at runtime
+* Real-time test monitoring via event driven tools
+* Built with testing thru microservices as key functionality
+
+If you, as a developer, would like to simplify testing and get better, faster and more informed data, then read on.
 
 ## Testing Approach
 
