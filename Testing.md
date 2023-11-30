@@ -23,7 +23,7 @@ If you, as a developer, would like to simplify testing and get better, faster an
 
 ***
 
-## Unified Testing Approach
+# Unified Testing Approach
 Unified was developed to handle the quirks of JavaScript but these concepts can be applied to any language. 
 
 What is meant by "Unified"? There many kinds of tests and they can and many times are executed by different people with different agendas. We aren't unifying all kinds of testing, yet :), but we do Unify the primary ones: Unit Testing, Functional Testing, Integration Testing, End-to-End Testing, Performance Testing.
