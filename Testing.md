@@ -7,7 +7,7 @@ There are many ways to do testing and it's a simpleton argument to state any one
 
 Are we writing software to accomplish a task or are we writing tests to validate the software? There are plenty of people that would fall into either of those categories and yet they are both correct. The tests mean nothing and are worthless if the software being tested isn't useful but the software could be so unstable that it isn't useful. We don't write software to satisfy tests but rather write tests validate the software. While this should seem obvious, there are plenty of zealots who can only see one part of the equation. Chicken or egg anyone?
 
-Why bring this up? Well, the testing approach presented here is not like any other on the market. While initially it might be thought to be or do similar stuff, it does but it does and provides many more features and functionality that might not be so obvious from the start. Here is a quick list of the features:
+Why bring this up? Well, the testing approach presented here is not like any other on the market. While it might seem to be or seem to do similar work, it does but it provides many more features and functionality that might not be so obvious from the start. Here is a quick list of the features:
 * Configuration based
 * Powerful and flexible DSL for test configuration
 * Executes tests for input parameters and output results
