@@ -3,7 +3,7 @@ Testing is a bit of a hot button topic and generates a lot of zealotry and toxic
 What is a generic description of the purpose for software testing?
 > The purpose of software testing is to ensure the delivery of a high-quality, reliable, and efficient software product. It is a systematic and disciplined approach that aims to identify and rectify defects, errors, and potential issues within the software during its development lifecycle. The primary goals of software testing are to validate the software’s functionality, enhance its performance, and improve the overall user experience.
 
-There are many ways to do testing and while it's a simpleton argument to state any one particular approach is right or wrong. With that said, some approaches are painful, slow, rigid, etc. Just because something can be automated doesn't mean it's any less cumbersome or painful for developers. 
+There are many ways to do testing and it's a simpleton argument to state any one particular approach is right or wrong. With that said, some approaches are painful, slow, rigid, etc. Just because something can be automated doesn't mean it's any less cumbersome or painful for developers and/or DevOps. 
 
 Are we writing software to accomplish a task or are we writing tests to validate the software? There are plenty of people that would fall into either of those categories and yet they are both correct. The tests mean nothing and are worthless if the software being tested isn't useful but the software could be so unstable that it isn't useful. We don't write software to satisfy tests but rather write tests validate the software. While this should seem obvious, there are plenty of zealots who can only see one part of the equation. Chicken or egg anyone?
 
