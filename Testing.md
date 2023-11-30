@@ -21,8 +21,10 @@ Why bring this up? Well, the testing approach presented here is not like any oth
 
 If you, as a developer, would like to simplify testing and get better, faster and more informed data, then read on.
 
-## Testing Approach
+## Unified Testing Approach
+Unified was developed to handle the quirks of JavaScript but these concepts can be applied to any language.
 
+What's so special about JavaScript that can make life "interesting" while coding JS. 
 
 ### Testing DSL
 
