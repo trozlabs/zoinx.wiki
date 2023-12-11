@@ -7,19 +7,19 @@ npm run zoinxcli
 Template generator will create 1 to 6 files for an entity or a feature
 depending on configuration. The files created are:
 
-1. `index.js`    - Used by express to define API routes is also used to define subroutes
-2. `route.js`    - Used to setup the relationship between controllers, services and domains and will likely not be modified. (might be hidden in future versions)
-3. `service.js`  - Used to contain actual logic and operations that can
+1. ${\textsf{\color{orange}index.js}}$ - Used by express to define API routes is also used to define subroutes
+2. ${\textsf{\color{orange}route.js}}$ - Used to setup the relationship between controllers, services and domains and will likely not be modified. (might be hidden in future versions)
+3. ${\textsf{\color{orange}service.js}}$ - Used to contain actual logic and operations that can
    range from simple CRUD to related Domain or more complex
    hybrid operations across services or to remote services. These are meant to be the organizing functionality and/or internal orchestration
-4. `domain.js`   - Used to define the Schema used in Mongo to store data
+4. ${\textsf{\color{orange}domain.js}}$ - Used to define the Schema used in Mongo to store data
    into collections. Domains are not strictly needed for
    services to be functional and are NOT present when creating Features
-5. `controller.js`   - Used to define the actual endpoints, their method and
+5. ${\textsf{\color{orange}controller.js}}$ - Used to define the actual endpoints, their method and
    the function that handles the incoming request. These methods are generally
    used to verify incoming data and access perms then pass the request and
    needed data to the service class. Role based controls are placed on each defined endpoint.
-6. `statics.js` - Used to define static methods that are specific to the Entity or Feature or Integration
+6. ${\textsf{\color{orange}static.js}}$ - Used to define static methods that are specific to the Entity or Feature or Integration
 
 
 </br>The CLI will provide a prompt in the command line where the following example
