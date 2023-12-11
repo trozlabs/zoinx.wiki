@@ -32,7 +32,7 @@ What's so special about JavaScript that it can make life "interesting" while dev
 
 Unified Testing Approach is aimed at simplifying testing for the developer but also providing valuable information about the internal working and state of an application at runtime. We do this by NOT shoehorning a different programing paradigm onto the JS paradigm but providing a configurable solution that eliminates a developer from writing "tests" in the traditional sense.
 
-### Testing DSL
+### Testing Configuration
 Configuration based testing is at the core of Unified Testing and to provide the flexibility needed, we have created a Domain Specific Language (DSL). This DSL is heavily based on Regular Expressions so if a developer is accustomed to RegExp use will seem understandable. If a developer is new to RegExp it might seem difficult. This guide aims to be helpful to both audiences. 
 
 Unified Testing is used to check input/output data types and can also validate those incoming and out going values. This is not just an IDE trick transpiling to real JS that loses all "extra" functionality. Unified Testing provides useful information on what is happening with methods in regular testing approaches but also at runtime in any environment. 
@@ -59,9 +59,16 @@ global.testingConfig = {
 
 > **`functionOnlyList`**: array of string values representing the function names to ONLY test. Function names are not class specific so if there are multiple functions with the same name, this will allow testing for all named the same.
 
-> **`classExclusionList`**: 
+> **`classExclusionList`**: array of string values representing the class names to EXCLUDE from all testing. 
 
-> **`functionExclusionList`**: 
+> **`functionExclusionList`**: array of string values representing the functions names to EXCLUDE from all testing. Function names are not class specific so if there are multiple functions with the same name, this will exclude testing for all named the same.
+
+Unified testing can produce a lot of useful data but it can also be a lot of data especially when attempting to narrow down what might be going wrong. These options allow the developer or tester or operations engineer to dynamically enable and focus the testing environment. 
+
+
+### Testing DSL
+Configuration based testing is at the core of Unified Testing and to provide the flexibility needed, we have created a Domain Specific Language (DSL). This DSL is heavily based on Regular Expressions so if a developer is accustomed to RegExp use will seem understandable. If a developer is new to RegExp it might seem difficult. This guide aims to be helpful to both audiences. 
+
 
 
 ### Testing Input Parameters
