@@ -43,15 +43,15 @@ global.testingConfig = {
     consoleOut: true,
     isTestingEnabled: false,
     sendResult2Kafka: true,
-    methodTestPassCount: 0,
-    maxMethodTestCount: 500,
     classOnlyList: [],
     functionOnlyList: [],
     classExclusionList: [],
     functionExclusionList: []
 };
 ```
-> consoleOut determines if testing errors are output to the console. These errors are used to notify the developer to look at the more detailed testing results populated to Kafka topic, z-testing-stream.
+> **`consoleOut`**: determines if testing errors are output to the console. These errors are used to notify the developer to look at the more detailed testing results populated to Kafka topic, **`z-testing-stream`**.
+> **`isTestingEnabled`**: turns testing on/off for the entire application.
+> **`sendResult2Kafka`**: will send testing data to Kafka topic **`z-testing-stream`** but if turned off, testing output will be sent to the console. This is useful if testing a specific class/function from the CLI.
 
 ### Testing Input Parameters
 
