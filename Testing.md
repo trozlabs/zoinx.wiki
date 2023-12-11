@@ -37,8 +37,21 @@ Configuration based testing is at the core of Unified Testing and to provide the
 
 Unified Testing is used to check input/output data types and can also validate those incoming and out going values. This is not just an IDE trick transpiling to real JS that loses all "extra" functionality. Unified Testing provides useful information on what is happening with methods in regular testing approaches but also at runtime in any environment. 
 
-There are a number of levels of configuration but the first, configuration for the application. 
-
+There are a number of levels of configuration but the first, configuration for the application. Using the Zoinx installer application, it will create an `AppConfig.js` file which holds a number of configurations but it also creates a testing configuration for each environment. 
+```js
+global.testingConfig = {
+    consoleOut: true,
+    isTestingEnabled: false,
+    sendResult2Kafka: true,
+    methodTestPassCount: 0,
+    maxMethodTestCount: 500,
+    classOnlyList: [],
+    functionOnlyList: [],
+    classExclusionList: [],
+    functionExclusionList: []
+};
+```
+> consoleOut determines if testing errors are output to the console. These errors are used to notify the developer to look at the more detailed testing results populated to Kafka topic, z-testing-stream.
 
 ### Testing Input Parameters
 
