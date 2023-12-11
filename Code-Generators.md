@@ -30,7 +30,7 @@ commands can be run.
 
 <a name="code-gen-ex"></a>
 ### Code Generating Examples
-```json
+```js
 create --entity={"name": "newEntity", "className": "NewEntity", "schemaName": "test.newEntity"}
 ```
 
@@ -48,7 +48,7 @@ optional but will be set using `name` if absent.
     │   └── statics.js
 
 
-```json
+```js
 create --entity={"name": "newEntity", "className": "NewEntity", "schemaName": "test.newEntity", "overwrite":"true"}
 ```
 
@@ -56,14 +56,14 @@ This line will overwrite all 4 existing files if the Entity already exists.
 If the first command is run twice, it will state it already exists and
 `overwrite` will need to be provided.<br/><br/>
 
-```json
+```js
 create --entity={"name": "newEntity", "className": "NewEntity", "schemaName": "test.newEntity", "only": "index"}
 ```
 
 This line will ONLY generate the `index` file for a specified Entity or
 Feature. Add `"overwrite":"true"` to overwrite the single file.<br/><br/>
 
-```json
+```js
 create --entity={"name": "newEntity", "className": "NewEntity", "schemaName": "test.newEntity", "exclude": ["domain","service"]}
 ```
 
@@ -71,7 +71,7 @@ This line will create all files NOT mentioned in the `exclude` array.
 Add `"overwrite":"true"` to overwrite the generated files.<br/><br/>
 
 
-```json
+```js
 create --feature={"name": "newFeature", "className": "NewFeature"}
 ```
 This line is an explicit example for creating a Feature and will create the structure below.
