@@ -32,6 +32,8 @@ What's so special about JavaScript that it can make life "interesting" while dev
 
 Unified Testing Approach is aimed at simplifying testing for the developer but also providing valuable information about the internal working and state of an application at runtime. We do this by NOT shoehorning a different programing paradigm onto the JS paradigm but providing a configurable solution that eliminates a developer from writing "tests" in the traditional sense.
 
+***
+
 ### Testing Configuration
 There are a number of levels of configuration but the first, configuration for the application. Using the Zoinx installer application, it will create an `AppConfig.js` file which holds a number of configurations but it also creates a testing configuration for each environment. 
 ```js
@@ -61,6 +63,7 @@ ${\textsf{\color{orange}functionExclusionList}}$: array of string values represe
 
 Unified testing can produce a lot of useful data but it can also be a lot of data especially when attempting to narrow down what might be going wrong. These options allow the developer or tester or operations engineer to dynamically enable and focus the testing environment. 
 
+***
 
 ### Testing DSL
 Configuration based testing is at the core of Unified Testing and to provide the flexibility needed, we have created a Domain Specific Language (DSL). This DSL is heavily based on Regular Expressions so if a developer is accustomed to RegExp use will seem understandable. If a developer is new to RegExp it might seem difficult. This guide aims to be helpful to both audiences. 
@@ -82,6 +85,7 @@ static testConfig = {
 ```css
 INFO: [TEST] [12/31/1999, 11:59:59 PM] [MyClass.simpleFunction] -- ********** Function parameters for simpleFunction passed 0 of 1 tests. ********** 
 ```
+***
 
 ### Testing Input Parameters
 
@@ -95,5 +99,6 @@ INFO: [TEST] [12/31/1999, 11:59:59 PM] [MyClass.simpleFunction] -- ********** Fu
 
 
 
+***
 
 ### Testing Output Results
