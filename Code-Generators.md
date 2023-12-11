@@ -52,7 +52,7 @@ optional but will be set using `name` if absent.
 create --entity={"name": "newEntity", "className": "NewEntity", "schemaName": "test.newEntity", "overwrite":"true"}
 ```
 
-This line will overwrite all 4 existing files if the Entity already exists.
+This line will overwrite all 6 existing files if the Entity already exists.
 If the first command is run twice, it will state it already exists and
 `overwrite` will need to be provided.<br/><br/>
 
