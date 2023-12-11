@@ -86,8 +86,8 @@ INFO: [TEST] [12/31/1999, 11:59:59 PM] [MyClass.simpleFunction] -- ********** Fu
 ### Testing Input Parameters
 
 
-<img src="https://github.com/trozlabs/zoinx/blob/main/images/stringArrayInput.png" width="400">
-<img src="https://github.com/trozlabs/zoinx/blob/main/images/numberArrayInput.png" width="400">
-<img src="https://github.com/trozlabs/zoinx/blob/main/images/stringREinput.png" width="400">
+<img src="https://github.com/trozlabs/zoinx/blob/main/images/stringArrayInput.png" width="600">
+<img src="https://github.com/trozlabs/zoinx/blob/main/images/numberArrayInput.png" width="600">
+<img src="https://github.com/trozlabs/zoinx/blob/main/images/stringREinput.png" width="600">
 
 ### Testing Output Results
