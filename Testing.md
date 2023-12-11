@@ -57,7 +57,7 @@ ${\textsf{\color{orange}functionOnlyList}}$: array of string values representing
 
 ${\textsf{\color{orange}classExclusionList}}$: array of string values representing the class names to EXCLUDE from all testing. 
 
-${\textsf{\color{orange}functionExclusionList}}$: array of string values representing the functions names to EXCLUDE from all testing. Function names are not class specific so if there are multiple functions with the same name, this will exclude testing for all named the same.
+${\textsf{\color{orange}functionExclusionList}}$: array of string values representing the function names to EXCLUDE from all testing. Function names are not class specific so if there are multiple functions with the same name, this will exclude testing for all named the same.
 
 Unified testing can produce a lot of useful data but it can also be a lot of data especially when attempting to narrow down what might be going wrong. These options allow the developer or tester or operations engineer to dynamically enable and focus the testing environment. 
 
