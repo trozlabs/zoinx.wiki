@@ -85,15 +85,14 @@ INFO: [TEST] [12/31/1999, 11:59:59 PM] [MyClass.simpleFunction] -- ********** Fu
 
 ### Testing Input Parameters
 
-<div style="width: 60%; height: 60%">![Test Config - Complex Object](https://github.com/trozlabs/zoinx/blob/main/images/objectComplextInput.png)</div>
+![Test Config - Complex Object](https://github.com/trozlabs/zoinx/blob/main/images/objectComplextInput.png)
+![Test Config - String Array Input](https://github.com/trozlabs/zoinx/blob/main/images/stringArrayInput.png)
+![Test Config - String Array Input Rejected](https://github.com/trozlabs/zoinx/blob/main/images/stringArrayInputRejected.png)
+![Test Config - Number Array Input](https://github.com/trozlabs/zoinx/blob/main/images/numberArrayInput.png)
+![Test Config - Regular Expression Input](https://github.com/trozlabs/zoinx/blob/main/images/stringREinput.png)
+![Test Config - Object Properties Input AND](https://github.com/trozlabs/zoinx/blob/main/images/objectInputAnd.png)
+![Test Config - Object Properties Input OR](https://github.com/trozlabs/zoinx/blob/main/images/objectInputOr.png)
 
-<img src="https://github.com/trozlabs/zoinx/blob/main/images/objectComplextInput.png" `style=“max-width: 100%”`>
-<img src="https://github.com/trozlabs/zoinx/blob/main/images/stringArrayInput.png" width="600">
-<img src="https://github.com/trozlabs/zoinx/blob/main/images/stringArrayInputRejected.png" width="600">
-<img src="https://github.com/trozlabs/zoinx/blob/main/images/numberArrayInput.png" width="600">
-<img src="https://github.com/trozlabs/zoinx/blob/main/images/stringREinput.png" width="600">
-<img src="https://github.com/trozlabs/zoinx/blob/main/images/objectInputAnd.png" width="600">
-<img src="https://github.com/trozlabs/zoinx/blob/main/images/objectInputOr.png" width="600">
 
 
 
