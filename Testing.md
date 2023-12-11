@@ -85,13 +85,13 @@ INFO: [TEST] [12/31/1999, 11:59:59 PM] [MyClass.simpleFunction] -- ********** Fu
 
 ### Testing Input Parameters
 
-![Test Config - Complex Object](https://github.com/trozlabs/zoinx/blob/main/images/objectComplextInput.png)
 ![Test Config - String Array Input](https://github.com/trozlabs/zoinx/blob/main/images/stringArrayInput.png)
 ![Test Config - String Array Input Rejected](https://github.com/trozlabs/zoinx/blob/main/images/stringArrayInputRejected.png)
 ![Test Config - Number Array Input](https://github.com/trozlabs/zoinx/blob/main/images/numberArrayInput.png)
 ![Test Config - Regular Expression Input](https://github.com/trozlabs/zoinx/blob/main/images/stringREinput.png)
 ![Test Config - Object Properties Input AND](https://github.com/trozlabs/zoinx/blob/main/images/objectInputAnd.png)
 ![Test Config - Object Properties Input OR](https://github.com/trozlabs/zoinx/blob/main/images/objectInputOr.png)
+![Test Config - Complex Object](https://github.com/trozlabs/zoinx/blob/main/images/objectComplextInput.png)
 
 
 
