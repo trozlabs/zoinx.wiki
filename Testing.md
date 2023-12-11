@@ -49,9 +49,20 @@ global.testingConfig = {
     functionExclusionList: []
 };
 ```
-> **`consoleOut`**: determines if testing errors are output to the console. These errors are used to notify the developer to look at the more detailed testing results populated to Kafka topic, **`z-testing-stream`**.
+> **`consoleOut`**: determines if testing errors are output to the console. These errors are used to notify the developer to look at the more detailed testing results populated to Kafka topic, _`z-testing-stream`_.
+
 > **`isTestingEnabled`**: turns testing on/off for the entire application.
-> **`sendResult2Kafka`**: will send testing data to Kafka topic **`z-testing-stream`** but if turned off, testing output will be sent to the console. This is useful if testing a specific class/function from the CLI.
+
+> **`sendResult2Kafka`**: will send testing data to Kafka topic _`z-testing-stream`_ but if turned off, testing output will be sent to the console. This is useful if testing a specific class/function from the CLI.
+
+> **`classOnlyList`**: array of string values representing the class names to ONLY test. This will will only execute tests for the functions within the listed classes.
+
+> **`functionOnlyList`**: array of string values representing the function names to ONLY test. Function names are not class specific so if there are multiple functions with the same name, this will allow testing for all named the same.
+
+> **`classExclusionList`**: 
+
+> **`functionExclusionList`**: 
+
 
 ### Testing Input Parameters
 
