@@ -25,8 +25,8 @@ depending on configuration. The files created are:
 </br>The CLI will provide a prompt in the command line where the following example
 commands can be run.
 
-**NOTE**
-`--entity` and `--feature` work in nearly identical manners. Feature differences will be noted i.e. Features NOT having a domain class.</br></br>
+> [!note] 
+> `--entity` and `--feature` work in nearly identical manners. Feature differences will be noted i.e. Features NOT having a domain class.</br></br>
 
 <a name="code-gen-ex"></a>
 ### Code Generating Examples
