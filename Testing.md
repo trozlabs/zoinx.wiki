@@ -45,19 +45,19 @@ global.testingConfig = {
     functionExclusionList: []
 };
 ```
-> **`consoleOut`**: determines if testing errors are output to the console. These errors are used to notify the developer to look at the more detailed testing results populated to Kafka topic, _`z-testing-stream`_.
+${\textsf{\color{orange}consoleOut}}$: determines if testing errors are output to the console. These errors are used to notify the developer to look at the more detailed testing results populated to Kafka topic, _`z-testing-stream`_.
 
-> **`isTestingEnabled`**: turns testing on/off for the entire application.
+${\textsf{\color{orange}isTestingEnabled}}$: turns testing on/off for the entire application.
 
-> **`sendResult2Kafka`**: will send testing data to Kafka topic _`z-testing-stream`_ but if turned off, testing output will be sent to the console. This is useful if testing a specific class/function from the CLI.
+${\textsf{\color{orange}sendResult2Kafka}}$: will send testing data to Kafka topic _`z-testing-stream`_ but if turned off, testing output will be sent to the console. This is useful if testing a specific class/function from the CLI.
 
-> **`classOnlyList`**: array of string values representing the class names to ONLY test. This will will only execute tests for the functions within the listed classes.
+${\textsf{\color{orange}classOnlyList}}$: array of string values representing the class names to ONLY test. This will will only execute tests for the functions within the listed classes.
 
-> **`functionOnlyList`**: array of string values representing the function names to ONLY test. Function names are not class specific so if there are multiple functions with the same name, this will allow testing for all named the same.
+${\textsf{\color{orange}functionOnlyList}}$: array of string values representing the function names to ONLY test. Function names are not class specific so if there are multiple functions with the same name, this will allow testing for all named the same.
 
-> **`classExclusionList`**: array of string values representing the class names to EXCLUDE from all testing. 
+${\textsf{\color{orange}classExclusionList}}$: array of string values representing the class names to EXCLUDE from all testing. 
 
-> **`functionExclusionList`**: array of string values representing the functions names to EXCLUDE from all testing. Function names are not class specific so if there are multiple functions with the same name, this will exclude testing for all named the same.
+${\textsf{\color{orange}functionExclusionList}}$: array of string values representing the functions names to EXCLUDE from all testing. Function names are not class specific so if there are multiple functions with the same name, this will exclude testing for all named the same.
 
 Unified testing can produce a lot of useful data but it can also be a lot of data especially when attempting to narrow down what might be going wrong. These options allow the developer or tester or operations engineer to dynamically enable and focus the testing environment. 
 
@@ -74,7 +74,7 @@ Here is an example of simple data type checking for a function with 1 input para
 static testConfig = {
     'simpleFunction': {
         input: ['numb1=><number>'],
-        output: ['result=><number']
+        output: ['result=><number>']
     }
 }
 ```
