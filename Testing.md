@@ -51,7 +51,7 @@ ${\textsf{\color{orange}isTestingEnabled}}$: turns testing on/off for the entire
 
 ${\textsf{\color{orange}sendResult2Kafka}}$: will send testing data to Kafka topic _`z-testing-stream`_ but if turned off, testing output will be sent to the console. This is useful if testing a specific class/function from the CLI.
 
-${\textsf{\color{orange}classOnlyList}}$: array of string values representing the class names to ONLY test. This will will only execute tests for the functions within the listed classes.
+${\textsf{\color{orange}classOnlyList}}$: array of string values representing the class names to ONLY test. This will only execute tests for the functions within the listed classes.
 
 ${\textsf{\color{orange}functionOnlyList}}$: array of string values representing the function names to ONLY test. Function names are not class specific so if there are multiple functions with the same name, this will allow testing for all named the same.
 
