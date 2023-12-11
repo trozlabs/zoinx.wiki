@@ -85,7 +85,7 @@ INFO: [TEST] [12/31/1999, 11:59:59 PM] [MyClass.simpleFunction] -- ********** Fu
 
 ### Testing Input Parameters
 
-![Test Config - Complex Object](https://github.com/trozlabs/zoinx/blob/main/images/objectComplextInput.png){:height="36px" width="36px"}
+<div style="width: 60%; height: 60%">![Test Config - Complex Object](https://github.com/trozlabs/zoinx/blob/main/images/objectComplextInput.png)</div>
 
 <img src="https://github.com/trozlabs/zoinx/blob/main/images/objectComplextInput.png" `style=“max-width: 100%”`>
 <img src="https://github.com/trozlabs/zoinx/blob/main/images/stringArrayInput.png" width="600">
