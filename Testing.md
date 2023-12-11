@@ -33,6 +33,12 @@ What's so special about JavaScript that it can make life "interesting" while dev
 Unified Testing Approach is aimed at simplifying testing for the developer but also providing valuable information about the internal working and state of an application at runtime. We do this by NOT shoehorning a different programing paradigm onto the JS paradigm but providing a configurable solution that eliminates a developer from writing "tests" in the traditional sense.
 
 ### Testing DSL
+Configuration based testing is at the core of Unified Testing and to provide the flexibility needed, we have created a Domain Specific Language (DSL). This DSL is heavily based on Regular Expressions so if a developer is accustomed to RegExp use will seem understandable. If a developer is new to RegExp it might seem difficult. This guide aims to be helpful to both audiences. 
+
+Unified Testing is used to check input/output data types and can also validate those incoming and out going values. This is not just an IDE trick transpiling to real JS that loses all "extra" functionality. Unified Testing provides useful information on what is happening with methods in regular testing approaches but also at runtime in any environment. 
+
+There are a number of levels of configuration but the first, configuration for the application. 
+
 
 ### Testing Input Parameters
 
