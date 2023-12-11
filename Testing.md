@@ -39,7 +39,7 @@ There are a number of levels of configuration but the first, configuration for t
 ```js
 global.testingConfig = {
     consoleOut: true,
-    isTestingEnabled: false,
+    isTestingEnabled: true,
     sendResult2Kafka: true,
     classOnlyList: [],
     functionOnlyList: [],
