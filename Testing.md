@@ -85,7 +85,6 @@ INFO: [TEST] [12/31/1999, 11:59:59 PM] [MyClass.simpleFunction] -- ********** Fu
 
 ### Testing Input Parameters
 
-![zip](https://github.com/trozlabs/zoinx/blob/main/images/zoinxLogo.png)
 
 
 ### Testing Output Results
