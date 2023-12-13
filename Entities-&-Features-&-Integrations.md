@@ -14,3 +14,5 @@ They do NOT have a domain file as they are not responsible for the data store in
 
 ${\textsf{\color{green}Integrations}}$<br/>Where outside services, i.e. other microservices or outside 3rd party APIs, are integrated.
 These don't have any template generators as they are completely custom to what is needed to accomplish define requirements.
+
+![Entities Features Integrations](https://github.com/trozlabs/zoinx/blob/main/images/Entity-Feature-Integration.png)
