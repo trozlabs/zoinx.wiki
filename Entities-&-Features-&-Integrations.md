@@ -9,10 +9,10 @@ Integrations are different as they don't have a hard definition in the framework
 ${\textsf{\color{orange}Entities}}$<br/>1-to-1 representation of a data collection in Mongo. It creates a fully enabled REST CRUD API with security applied.
 For example: a user collection or single SQL table holding data defined in the domain file.
 
-${\textsf{\color{orange}Features}}$<br/>REST APIs that make use of 1 or many Entities and/or Integrations. Features are where composite functionality is created.
+${\textsf{\color{lightblue}Features}}$<br/>REST APIs that make use of 1 or many Entities and/or Integrations. Features are where composite functionality is created.
 They do NOT have a domain file as they are not responsible for the data store in and out.
 
-${\textsf{\color{orange}Integrations}}$<br/>Where outside services, i.e. other microservices or outside 3rd party APIs, are integrated.
+${\textsf{\color{purple}Integrations}}$<br/>Where outside services, i.e. other microservices or outside 3rd party APIs, are integrated.
 These don't have any template generators as they are completely custom to what is needed to accomplish define requirements.
 
 ![Entities Features Integrations](https://github.com/trozlabs/zoinx/blob/main/images/Entity-Feature-Integration.png)
