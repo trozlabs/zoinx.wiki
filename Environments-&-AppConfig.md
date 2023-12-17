@@ -28,7 +28,7 @@ npm run zoinxcli-usedb
 <a name="envs-local"></a>
 ### Local env
 .env.local is very similar but is used to allow the NodeJS application to be run outside the Docker container. It is usually faster and more efficient to run the application within IntelliJ or VSCode or the IDE of choice and the references to the Mongo and Kafka containers are different.<br/>
-.env.local is also used by the CLIs provided with Zoinx but must be called by separate scripts.<br/>
+.env.local is also used by the CLIs provided with Zoinx but must be called by separate switches.<br/>
 The two CLI options using the .env.local file:
 ```bash
 npm run zoinxcli-localenv
