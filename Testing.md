@@ -28,7 +28,7 @@ Unified was developed to handle the quirks of JavaScript but these concepts can 
 
 What is meant by "Unified"? There are many kinds of tests and they can and are many times executed by different people with different agendas. We aren't unifying all kinds of testing, yet :), but we do Unify the primary ones: Unit Testing, Functional Testing, Integration Testing, API Testing, Performance Testing.
 
-What's so special about JavaScript that it can make life "interesting" while developing? Everything in JavaScript is dynamic, optional, non-specific, asynchronous and wide open. JS is so malleable that a developer can quickly get into trouble and not know why. This kind of flexibility can be amazing but it seems most want a more confined and defined approach to coding. While time won't be spent hear on an anit-TypeScript soapbox, there are valid reasons that "language" was created. 
+What's so special about JavaScript that it can make life "interesting" while developing? Everything in JavaScript is dynamic, optional, non-specific, asynchronous and wide open. JS is so malleable that a developer can quickly get into trouble and not know why. This kind of flexibility can be amazing but it seems most want a more confined and defined approach to coding. While time won't be spent here on an anit-TypeScript soapbox, there are valid reasons that "language" was created. 
 
 Unified Testing Approach is aimed at simplifying testing for the developer but also providing valuable information about the internal working and state of an application at runtime. We do this by NOT shoehorning a different programing paradigm onto the JS paradigm but providing a configurable solution that eliminates a developer from writing "tests" in the traditional sense.
 
