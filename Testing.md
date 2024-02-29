@@ -89,6 +89,7 @@ INFO: [TEST] [12/31/1999, 11:59:59 PM] [MyClass.simpleFunction] -- ********** Fu
 
 ### Testing Input Parameters
 
+Why do we test input parameters? We want to know the data sent to a method/function is the type expected but Unified Testing can also check the actual values. This validation will help to catch unexpected values that might be an edge case or 
 ![Test Config - String Array Input](https://github.com/trozlabs/zoinx/blob/main/images/stringArrayInput.png)
 
 
