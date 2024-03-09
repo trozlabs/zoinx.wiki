@@ -129,7 +129,7 @@ module.exports = class someClass {
 }
 ```
 
-The referenced class should be a JS file formatted as:
+The referenced object should be a JS file formatted as:
 ```js
 module.exports = {
     'someFunc': {
