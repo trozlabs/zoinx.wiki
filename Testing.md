@@ -120,7 +120,7 @@ As an application grows, it will become redundant copy/paste of test configurati
 
 1. Option is shown in the last example where a validation is in a separate callable pure static function returning true or false.
 2. Option is to place test configurations in a separate file and reference that file from the class the configuration should apply.
-From within the class to be tested
+From within the class to be tested. Option 1 is also applicable within the testConfigs file.
 ```js
 const TestConfig = require('./testConfigs/controller');
 
