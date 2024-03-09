@@ -112,10 +112,14 @@ This example shows for param _`req`_ it should be an object of type _`IncomingMe
 This example shows for param _`options`_ it should be an object of type _`creds`_ with 3 required properties.
 1. _`email`_ is a string with the exact value 'some@eamil.com'. This is an array but can also be a regular expression.
 2. _`secret.password`_ is a string with a regular expression, can be 7 upper and lowercase alpha characters. (very week password)
-3. _`id`_ doesn't have a type defined but rather a validating function. Function must return true or false and can have any kind of validation within.
+3. _`id`_ doesn't have a type defined but rather a validating function. Function should be a pure static function and must return true or false and can have any kind of validation within. Path to function is from project execution root. 
 
 ![Test Config - Complex Object](https://github.com/trozlabs/zoinx/blob/main/images/objectComplextInput.png)
 
+As an application grows, it will become redundant copy/paste of test configurations or validations. This becomes a real maintenance problem if you have go thru many classes to find instances of the same configuration and/or validations. Yes you could do a project wide search and replace or you can use 2 available options. 
+
+First option is shown in the last example where a validation is in a separate callable pure static function returning true or false.
+Second option is to place test configurations in a separate file and reference that file from the class the configuration should apply.
 
 
 ***
