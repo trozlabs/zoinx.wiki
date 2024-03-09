@@ -148,7 +148,7 @@ This is following the organization and naming principles used throughout Zoinx. 
 2. Scenarios can be excluded from builds via CI/CD
 3. testConfigs can be easily made to be an empty object {} via CI/CD effectively disabling testing for any class referencing the configs.
 
-You can place testConfigs anywhere they are needed within the project but you will loose the above advantages. Granted, certain types of classes that are repeated, i.e. controllers, will likely have similar testConfigs. This means it is possible to have a single testConfigs files referenced by all controllers. But if any 1 controller needs special testing, then those configs should be in their own file or done within the class.
+You can place testConfigs anywhere they are needed within the project but you will loose the above advantages. Granted, certain types of classes that are repeated, i.e. controllers, will likely have similar testConfigs. This means it is possible to have a single testConfigs files referenced by all controllers. But if any 1 controller needs special testing, then those configs should be in their own file or defined within the class.
 
 
 ***
