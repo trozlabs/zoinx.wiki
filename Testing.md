@@ -147,9 +147,9 @@ This is following the organization and naming principles used throughout Zoinx. 
 
 > [!important]  
 > If a controller class lives at 
-_/src/entities/person/controller.js_ the testConfigs should be </br>
-_/src/entities/person/testConfigs/controller.js_ and scenarios should be </br>
-_/src/entities/person/scenarios/controller.json_.
+> > _/src/entities/person/controller.js_ the testConfigs should be 
+> > _/src/entities/person/testConfigs/controller.js_ and scenarios should be
+> > _/src/entities/person/scenarios/controller.json_.
 
 This is done for a number of reasons:
 1. Keeps all files for a specific context together and not sprinkled all over the application. 
