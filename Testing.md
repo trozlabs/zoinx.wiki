@@ -145,10 +145,10 @@ This is an example of a controller with an incoming req and res object _`someFun
 
 This is following the organization and naming principles used throughout Zoinx. When using Entities and Features, folders named testConfigs or scenarios are placed right next to the files they apply to (scenarios will be covered a bit further down). The files within should be named the same as the file they are testing. 
 
-> [!important]  
+> [!note]  
 > * If a controller class lives at _/src/entities/person/controller.js_
-> * the testConfigs should be _/src/entities/person/testConfigs/controller.js_
-> * and scenarios should be _/src/entities/person/scenarios/controller.json_
+> * the testConfigs should be at _/src/entities/person/testConfigs/controller.js_
+> * and scenarios should be at _/src/entities/person/scenarios/controller.json_
 
 This is done for a number of reasons:
 1. Keeps all files for a specific context together and not sprinkled all over the application. 
@@ -157,7 +157,7 @@ This is done for a number of reasons:
 
 You can place testConfigs anywhere they are needed within the project but you will loose the above advantages. Granted, certain types of classes that are repeated, i.e. controllers, will likely have similar testConfigs. This means it is possible to have a single testConfigs files referenced by all controllers. But if any 1 controller needs special testing, then those configs should be in their own file or defined within the class. 
 
-> [!NOTE]
+> [!important]
 > Combining multiple testConfigs object files is not supported and will likely produce unexpected results.
 
 
