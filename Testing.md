@@ -143,7 +143,7 @@ module.exports = {
 ```
 This is an example of a controller with an incoming req and res object _`someFunc`_ will match a function with the same name in the calling class. 
 
-This is following the organization and naming rules used throughout Zoinx. When using Entities and Features, folders named testConfigs scenarios are placed right next to the files they apply to (scenarios will be covered a bit further down). This is done for a number of reasons:
+This is following the organization and naming principles used throughout Zoinx. When using Entities and Features, folders named testConfigs scenarios are placed right next to the files they apply to (scenarios will be covered a bit further down). This is done for a number of reasons:
 1. Keeps all files for a specific context together and not sprinkled all over the application. 
 2. Scenarios can be excluded from builds via CI/CD
 3. testConfigs can be easily made to be an empty object {} via CI/CD effectively disabling testing for any class referencing the configs.
