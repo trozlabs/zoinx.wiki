@@ -93,6 +93,7 @@ Why do we test input parameters? We want to know the data sent to a method/funct
 
 This example shows for param _`name`_ it should be of type _`string`_ but it also has an array of accepted values. If the name coming in does not match, exactly, any of those options (OR), the test will fail.
 ![Test Config - String Array Input](https://github.com/trozlabs/zoinx/blob/main/images/stringArrayInput.png)
+***
 
 This example shows for param _`name`_ it should be of type _`string`_ but it also has an array of rejected values. If the name coming in matches, exactly, any of those options (OR), the test will not fail.
 ![Test Config - String Array Input Rejected](https://github.com/trozlabs/zoinx/blob/main/images/stringArrayInputRejected.png)
@@ -112,6 +113,7 @@ This example shows for param _`req`_ it should be an object of type _`IncomingMe
 
 This example shows for param _`req`_ it should be an object of type _`IncomingMessage`_ but it also specified object properties. If the IncomingMessage object contains a property _`client.server`_ which is an object OR _`params`_ which is an object, the test will pass. All other inputs will fail.
 ![Test Config - Object Properties Input OR](https://github.com/trozlabs/zoinx/blob/main/images/objectInputOr.png)
+***
 
 This example shows for param _`options`_ it should be an object of type _`creds`_ with 3 required properties.
 1. _`email`_ is a string with the exact value 'some@eamil.com'. This is an array but can also be a regular expression.
