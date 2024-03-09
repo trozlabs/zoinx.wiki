@@ -129,6 +129,21 @@ module.exports = class someClass {
 }
 ```
 
+The referenced class should be a JS file formatted as:
+```js
+module.exports = {
+    'someFunc': {
+        input: [
+            'req=><object<IncomingMessage> required=:[{"client.server": "object"}, {"params": "object"}]>',
+            'res=><object<ServerResponse> required=:[{"socket.server": "object"}]>'
+        ],
+        output: ['result=><array>']
+    }
+}
+```
+This is an example of a controller with an incoming req and res object _`someFunc`_ will match a function with the same name in the calling class. 
+
+
 
 
 ***
