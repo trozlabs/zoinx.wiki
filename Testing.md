@@ -113,6 +113,7 @@ This example shows for param _`options`_ it should be an object of type _`creds`
 1. _`email`_ is a string with the exact value 'some@eamil.com'. This is an array but can also be a regular expression.
 2. _`secret.password`_ is a string with a regular expression, can be 7 upper and lowercase alpha characters. (very week password)
 3. _`id`_ doesn't have a type defined but rather a validating function. Function must return true or false and can have any kind of validation within.
+
 ![Test Config - Complex Object](https://github.com/trozlabs/zoinx/blob/main/images/objectComplextInput.png)
 
 
