@@ -96,15 +96,19 @@ This example shows for param _`name`_ it should be of type _`string`_ but it als
 
 This example shows for param _`name`_ it should be of type _`string`_ but it also has an array of rejected values. If the name coming in matches, exactly, any of those options (OR), the test will not fail.
 ![Test Config - String Array Input Rejected](https://github.com/trozlabs/zoinx/blob/main/images/stringArrayInputRejected.png)
+***
 
 This example shows for param _`name`_ it should be of type _`number`_ but it also has an array of accepted values. If the name coming in does not match, exactly, any of those options (OR), the test will fail.
 ![Test Config - Number Array Input](https://github.com/trozlabs/zoinx/blob/main/images/numberArrayInput.png)
+***
 
 This example shows for param _`projName`_ it should be of type _`string`_ and has a regular expression defined. The name can only be a lowercase alphanumeric followed by 1-127 characters that can be lowercase alphanumeric or a hypen or underscope, anything else will fail.
 ![Test Config - Regular Expression Input](https://github.com/trozlabs/zoinx/blob/main/images/stringREinput.png)
+***
 
 This example shows for param _`req`_ it should be an object of type _`IncomingMessage`_ but it also specified object properties. If the IncomingMessage object contains a property _`client.server`_ which is an object AND _`params`_ which is an object, the test will pass. All other inputs will fail.
 ![Test Config - Object Properties Input AND](https://github.com/trozlabs/zoinx/blob/main/images/objectInputAnd.png)
+***
 
 This example shows for param _`req`_ it should be an object of type _`IncomingMessage`_ but it also specified object properties. If the IncomingMessage object contains a property _`client.server`_ which is an object OR _`params`_ which is an object, the test will pass. All other inputs will fail.
 ![Test Config - Object Properties Input OR](https://github.com/trozlabs/zoinx/blob/main/images/objectInputOr.png)
