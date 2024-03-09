@@ -94,10 +94,12 @@ Why do we test input parameters? We want to know the data sent to a method/funct
 This example shows for param _`name`_ it should be of type _`string`_ but it also has an array of accepted values. If the name coming in does not match, exactly, any of those options, the test will fail.
 ![Test Config - String Array Input](https://github.com/trozlabs/zoinx/blob/main/images/stringArrayInput.png)
 
-This example shows for param _`name`_ it should be of type _`string`_ but it also has an array of rejected values. If the name coming in matches, exactly, any of those options, the test will not fail.
+This example shows for param _`name`_ it should be of type _`string`_ but it also has an array of rejected values. If the name coming in matches, exactly, any of those options (OR), the test will not fail.
 ![Test Config - String Array Input Rejected](https://github.com/trozlabs/zoinx/blob/main/images/stringArrayInputRejected.png)
 
+
 ![Test Config - Number Array Input](https://github.com/trozlabs/zoinx/blob/main/images/numberArrayInput.png)
+
 ![Test Config - Regular Expression Input](https://github.com/trozlabs/zoinx/blob/main/images/stringREinput.png)
 ![Test Config - Object Properties Input AND](https://github.com/trozlabs/zoinx/blob/main/images/objectInputAnd.png)
 ![Test Config - Object Properties Input OR](https://github.com/trozlabs/zoinx/blob/main/images/objectInputOr.png)
