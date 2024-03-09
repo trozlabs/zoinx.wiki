@@ -118,8 +118,8 @@ This example shows for param _`options`_ it should be an object of type _`creds`
 
 As an application grows, it will become redundant copy/paste of test configurations or validations. This becomes a real maintenance problem if you have go thru many classes to find instances of the same configuration and/or validations. Yes you could do a project wide search and replace or you can use 2 available options. 
 
-First option is shown in the last example where a validation is in a separate callable pure static function returning true or false.
-Second option is to place test configurations in a separate file and reference that file from the class the configuration should apply.
+1. Option is shown in the last example where a validation is in a separate callable pure static function returning true or false.
+2. Option is to place test configurations in a separate file and reference that file from the class the configuration should apply.
 
 
 ***
