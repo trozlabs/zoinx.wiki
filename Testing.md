@@ -121,6 +121,7 @@ This example shows for param _`options`_ it should be an object of type _`creds`
 3. _`id`_ doesn't have a type defined but rather a validating function. Function should be a pure static function and must return true or false and can have any kind of validation within. Path to function is from project execution root. 
 
 ![Test Config - Complex Object](https://github.com/trozlabs/zoinx/blob/main/images/objectComplextInput.png)
+***
 
 As an application grows, it will become redundant copy/paste of test configurations or validations. This becomes a real maintenance problem if you have go thru many classes to find instances of the same configuration and/or validations. Yes you could do a project wide search and replace or you can use 2 available options. 
 
