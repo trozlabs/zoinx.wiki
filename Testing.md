@@ -123,7 +123,7 @@ This example shows for param _`options`_ it should be an object of type _`creds`
 ![Test Config - Complex Object](https://github.com/trozlabs/zoinx/blob/main/images/objectComplextInput.png)
 ***
 
-### DSL Test Configuration
+### Verify DSL Configuration
 The TestRunner CLI tool is available to test input/output test configurations. This only parses the config but does show the resulting JSON object. Here is an example of running the CLI to test the configuration input.
 ```shell
 node ./bin/TestRunner.js 'vtc--req=><object<IncomingMessage> required=:[{"client.server": "object", "params": "object"}]>'
