@@ -123,6 +123,43 @@ This example shows for param _`options`_ it should be an object of type _`creds`
 ![Test Config - Complex Object](https://github.com/trozlabs/zoinx/blob/main/images/objectComplextInput.png)
 ***
 
+The TestRunner CLI tool is available to test input/output test configurations. This only parses the config but does show the resulting JSON object. Here is an example of running the CLI to test the configuration input.
+```shell
+node ./bin/TestRunner.js 'vtc--req=><object<IncomingMessage> required=:[{"client.server": "object", "params": "object"}]>>'
+```
+This should return 
+```json
+{
+    "name": "req",
+    "type": "object",
+    "subType": "IncomingMessage",
+    "optional": false,
+    "maskValue": false,
+    "required": [
+        [
+            {
+                "propName": "client.server",
+                "values": [],
+                "maskValue": false,
+                "type": "object"
+            },
+            {
+                "propName": "params",
+                "values": [],
+                "maskValue": false,
+                "type": "object"
+            }
+        ]
+    ],
+    "acceptedValues": [],
+    "rejectedValues": [],
+    "expectedOut": [],
+    "testParamConfigStr": "req=><object<IncomingMessage> required=:[{\"client.server\": \"object\", \"params\": \"object\"}]>>"
+}
+
+```
+
+***
 As an application grows, it will become redundant copy/paste of test configurations or validations. This becomes a real maintenance problem if you have go thru many classes to find instances of the same configuration and/or validations. Yes you could do a project wide search and replace or you can use 2 available options. 
 
 1. Option is shown in the last example where a validation is in a separate callable pure static function returning true or false.
