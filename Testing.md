@@ -125,9 +125,9 @@ This example shows for param _`options`_ it should be an object of type _`creds`
 
 The TestRunner CLI tool is available to test input/output test configurations. This only parses the config but does show the resulting JSON object. Here is an example of running the CLI to test the configuration input.
 ```shell
-node ./bin/TestRunner.js 'vtc--req=><object<IncomingMessage> required=:[{"client.server": "object", "params": "object"}]>>'
+node ./bin/TestRunner.js 'vtc--req=><object<IncomingMessage> required=:[{"client.server": "object", "params": "object"}]>'
 ```
-This should return 
+If parsing is successful, it should return:
 ```json
 {
     "name": "req",
@@ -155,6 +155,32 @@ This should return
     "rejectedValues": [],
     "expectedOut": [],
     "testParamConfigStr": "req=><object<IncomingMessage> required=:[{\"client.server\": \"object\", \"params\": \"object\"}]>>"
+}
+
+```
+
+If parsing fails, it will return
+```json
+{
+    "type": "PARSE_ERROR",
+    "reason": "Test config details must with <>",
+    "confDetails": "<object<IncomingMessage> required=:[{\"client.server\": \"object\", \"params\": \"object\"}]",
+    "required": [
+        [
+            {
+                "propName": "client.server",
+                "values": [],
+                "maskValue": false,
+                "type": "object"
+            },
+            {
+                "propName": "params",
+                "values": [],
+                "maskValue": false,
+                "type": "object"
+            }
+        ]
+    ]
 }
 
 ```
