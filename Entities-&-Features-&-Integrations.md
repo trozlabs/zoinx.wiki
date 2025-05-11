@@ -86,7 +86,10 @@ let routes = {
 ```
 This means a subsequent entity structure will need to reside within a `subRoute` directory that is within the `newEntity` folder. While this is possible, it is encouraged to NOT do this unless absolutely necessary. 
 
+### Services
 
+
+### Domains
 
 
 
