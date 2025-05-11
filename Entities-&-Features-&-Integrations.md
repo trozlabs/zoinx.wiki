@@ -35,6 +35,7 @@ When using the Zoinx CLI, this line will create all 6 entity files with the supp
     │   ├── controller.js
     │   └── statics.js
 
+### API Routes
 All entity controllers come with 5 routes defined covering the 4 CRUD operations plus a `find` operation. Find supports filtering, sorting, paging, offsets and specified properties to return if provided. Find will supply all properties of the entity if no `select` query param is supplied. 
 ```
 route = '/newEntity';
