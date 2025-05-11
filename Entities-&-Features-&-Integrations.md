@@ -52,5 +52,13 @@ The route lines shown above have 4 configuration properties.
 * `before` : is middleware that enforces RBAC security for that route endpoint. If no security is needed for that specific endpoint, remove the `before`. This does NOT removed the need to authenticate, it only addresses the endpoint authorization.
 * `handler`: is the function within the class that handles the incoming requres.
 
+It is possible to add any route needed and when the application starts, it will automatically create the route and the `routeRoles` needed to grant access to the route (security roles still need to be added separately covered in security).
+
+> [!important]  
+> There is currently an issue with GET methods. The workaround is to put any new GET methods before the GET method with `/:id?` that is defined by default.
+
+
+
+
 
 
