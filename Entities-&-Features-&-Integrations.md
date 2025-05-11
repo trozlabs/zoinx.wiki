@@ -18,15 +18,13 @@ These don't have any template generators as they are completely custom to what i
 ![Entities Features Integrations](https://github.com/trozlabs/zoinx/blob/main/images/Entity-Feature-Integration.png)
 
 ## How to Use Entities
-When creating a new entity, the framework will automatically create the files to enable API endpoints, entity service, entity domain and entity statics used with the specified entity.
+When creating a new entity, the framework will automatically create the files to enable API endpoints via controller, entity base routes (covered in more detail later), entity service, entity domain and entity statics used with the specified entity.
 
 ```js
 create --entity={"name": "newEntity", "className": "NewEntity", "schemaName": "test.newEntity"}
 ```
 
-This line will create all 6 entity files with the supplied names, `name`
-and `schemaName` are required for generating an Entity. `className` is
-optional but will be set using `name` if absent.
+When using the Zoinx CLI, this line will create all 6 entity files with the supplied names, `name` and `schemaName` are required for generating an Entity. `className` is optional but will be set using `name` if absent.
 
     entities/
     ├── newEntity/
