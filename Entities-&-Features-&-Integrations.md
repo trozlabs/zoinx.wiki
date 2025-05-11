@@ -71,6 +71,7 @@ let routes = {
 
 It is possible to define multiple routes within the `index.js` but the path structure will need to be produces within the file/directory structure. 
 ```
+let routes = {
     NewEntity: {
         base: '/newEntity',
         router: path.join(__dirname, './route'),
