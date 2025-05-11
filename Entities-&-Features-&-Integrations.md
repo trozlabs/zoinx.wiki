@@ -35,8 +35,9 @@ When using the Zoinx CLI, this line will create all 6 entity files with the supp
     │   ├── controller.js
     │   └── statics.js
 
-All entity controllers come with 5 routes defined covering the 4 CRUD operations plus a find. Find supports filtering, sorting, paging, offsets and specified properties to return if provided. Find will supply all properties of the entity if no `select` query param is supplied. 
+All entity controllers come with 5 routes defined covering the 4 CRUD operations plus a `find` operation. Find supports filtering, sorting, paging, offsets and specified properties to return if provided. Find will supply all properties of the entity if no `select` query param is supplied. 
 ```
+route = '/newEntity';
 routes = [
     new Route({ method: 'get',      path: '/find',      before: [VerifyAuth],      handler: 'find' }),
     new Route({ method: 'get',      path: '/:id?',      before: [VerifyAuth],      handler: 'get' }),
@@ -45,5 +46,11 @@ routes = [
     new Route({ method: 'post',     path: '/',          before: [VerifyAuth],      handler: 'post' })
 ]
 ```
+The route lines shown above have 4 configuration properties.
+`method` : is the HTTP method for the path
+`path`   : is the URL path appended to the route. In this example: /newEntity/find
+`before` : is middleware that enforces RBAC security for that route endpoint. If no security is needed for that specific endpoint, remove the `before`. This does NOT removed the need to authenticate, it only addresses the endpoint authorization.
+`handler`: is the function within the class that handles the incoming requres.
+
 
 
