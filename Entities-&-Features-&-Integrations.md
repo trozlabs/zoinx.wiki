@@ -47,10 +47,10 @@ routes = [
 ]
 ```
 The route lines shown above have 4 configuration properties.
-`method` : is the HTTP method for the path
-`path`   : is the URL path appended to the route. In this example: /newEntity/find
-`before` : is middleware that enforces RBAC security for that route endpoint. If no security is needed for that specific endpoint, remove the `before`. This does NOT removed the need to authenticate, it only addresses the endpoint authorization.
-`handler`: is the function within the class that handles the incoming requres.
+*`method` : is the HTTP method for the path
+*`path`   : is the URL path appended to the route. In this example: /newEntity/find
+*`before` : is middleware that enforces RBAC security for that route endpoint. If no security is needed for that specific endpoint, remove the `before`. This does NOT removed the need to authenticate, it only addresses the endpoint authorization.
+*`handler`: is the function within the class that handles the incoming requres.
 
 
 
