@@ -24,7 +24,7 @@ When creating a new entity, the framework will automatically create the files to
 create --entity={"name": "newEntity", "className": "NewEntity", "schemaName": "test.newEntity"}
 ```
 
-When using the Zoinx CLI, this line will create all 6 entity files with the supplied names, `name` and `schemaName` are required for generating an Entity. `className` is optional but will be set using `name` if absent.
+When using the Zoinx CLI, this line will create all 6 entity files with the supplied names, `name` and `schemaName` are required for generating an Entity. `className` is optional but will be set using `name` if absent. `schemaName` is used to organize collections within Mongo and not specific to organization within the Zoinx application.
 
     entities/
     ├── newEntity/
