@@ -58,6 +58,32 @@ It is possible to add any route needed and when the application starts, it will 
 > [!important]  
 > There is currently an issue with GET methods. The workaround is to put any new GET methods before the GET method with `/:id?` that is defined by default.
 
+Within `index.js`, routes are defined and shouldn't be changed unless multiple routes are desired. The route shown below is the default manner they are defined and all other files, service, domain, etc., will need to be in the same folder as the `index.js` & `route.js`.
+```
+let routes = {
+    NewEntity: {
+        base: '/newEntity',
+        router: path.join(__dirname, './route'),
+        enabled: true
+    }
+};
+```
+
+It is possible to define multiple routes within the `index.js` but the path structure will need to be produces within the file/directory structure. 
+```
+    NewEntity: {
+        base: '/newEntity',
+        router: path.join(__dirname, './route'),
+        enabled: true
+    },
+    NewEntitySubRoute: {
+        base: '/newEntitySubRoute',
+        router: path.join(__dirname, './newEntity/subRoute'),
+        enabled: true
+    }
+};
+```
+This means a subsequent entity structure will need to reside within a `subRoute` directory that is within the `newEntity` folder. While this is possible, it is encouraged to NOT do this unless absolutely necessary. 
 
 
 
