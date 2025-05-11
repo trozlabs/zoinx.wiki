@@ -16,3 +16,6 @@ ${\textsf{\color{purple}Integrations}}$<br/>Where outside services, i.e. other m
 These don't have any template generators as they are completely custom to what is needed to accomplish define requirements.
 
 ![Entities Features Integrations](https://github.com/trozlabs/zoinx/blob/main/images/Entity-Feature-Integration.png)
+
+## How to Use Entities
+When creating a new entity, the framework will automatically create the files to enable API endpoints, entity service, entity domain and entity statics used with the specified entity.
