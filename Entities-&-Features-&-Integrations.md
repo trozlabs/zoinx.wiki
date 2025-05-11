@@ -35,3 +35,15 @@ When using the Zoinx CLI, this line will create all 6 entity files with the supp
     │   ├── controller.js
     │   └── statics.js
 
+All entity controllers come with 5 routes defined covering the 4 CRUD operations plus a find. Find supports filtering, sorting, paging, offsets and specified properties to return if provided. Find will supply all properties of the entity if no `select` query param is supplied. 
+```
+routes = [
+    new Route({ method: 'get',      path: '/find',      before: [VerifyAuth],      handler: 'find' }),
+    new Route({ method: 'get',      path: '/:id?',      before: [VerifyAuth],      handler: 'get' }),
+    new Route({ method: 'put',      path: '/:id',       before: [VerifyAuth],      handler: 'put' }),
+    new Route({ method: 'delete',   path: '/:id',       before: [VerifyAuth],      handler: 'delete' }),
+    new Route({ method: 'post',     path: '/',          before: [VerifyAuth],      handler: 'post' })
+]
+```
+
+
