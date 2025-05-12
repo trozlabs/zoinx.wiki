@@ -37,26 +37,6 @@ When using the Zoinx CLI, this line will create all 6 entity files with the supp
 
 ### API Routes
 All entity controllers come with 5 routes defined covering the 4 CRUD operations plus a `find` operation. Find supports filtering, sorting, paging, offsets and specified properties to return if provided. Find will supply all properties of the entity if no `select` query param is supplied. 
-```
-route = '/newEntity';
-routes = [
-    new Route({ method: 'get',      path: '/find',      before: [VerifyAuth],      handler: 'find' }),
-    new Route({ method: 'get',      path: '/:id?',      before: [VerifyAuth],      handler: 'get' }),
-    new Route({ method: 'put',      path: '/:id',       before: [VerifyAuth],      handler: 'put' }),
-    new Route({ method: 'delete',   path: '/:id',       before: [VerifyAuth],      handler: 'delete' }),
-    new Route({ method: 'post',     path: '/',          before: [VerifyAuth],      handler: 'post' })
-]
-```
-The route lines shown above have 4 configuration properties.
-* `method` : is the HTTP method for the path
-* `path`   : is the URL path appended to the route. In this example: /newEntity/find
-* `before` : is middleware that enforces RBAC security for that route endpoint. If no security is needed for that specific endpoint, remove the `before`. This does NOT removed the need to authenticate, it only addresses the endpoint authorization.
-* `handler`: is the function within the class that handles the incoming requres.
-
-It is possible to add any route needed and when the application starts, it will automatically create the route and the `routeRoles` needed to grant access to the route (security roles still need to be added separately covered in security).
-
-> [!important]  
-> There is currently an issue with GET methods. The workaround is to put any new GET methods before the GET method with `/:id?` that is defined by default.
 
 Within `index.js`, routes are defined and shouldn't be changed unless multiple routes are desired. The route shown below is the default manner they are defined and all other files, service, domain, etc., will need to be in the same folder as the `index.js` & `route.js`.
 ```
@@ -85,6 +65,31 @@ let routes = {
 };
 ```
 This means a subsequent entity structure will need to reside within a `subRoute` directory that is within the `newEntity` folder. While this is possible, it is encouraged to NOT do this unless absolutely necessary. 
+
+### Controllers
+Controllers are used to define individual routes enabling CRUD operations and any other needed endpoints specific to the entity. There is more flexibility with **Features** which will be covered later in this doc. 
+
+```
+route = '/newEntity';
+routes = [
+    new Route({ method: 'get',      path: '/find',      before: [VerifyAuth],      handler: 'find' }),
+    new Route({ method: 'get',      path: '/:id?',      before: [VerifyAuth],      handler: 'get' }),
+    new Route({ method: 'put',      path: '/:id',       before: [VerifyAuth],      handler: 'put' }),
+    new Route({ method: 'delete',   path: '/:id',       before: [VerifyAuth],      handler: 'delete' }),
+    new Route({ method: 'post',     path: '/',          before: [VerifyAuth],      handler: 'post' })
+]
+```
+The route lines shown above have 4 configuration properties.
+* `method` : is the HTTP method for the path
+* `path`   : is the URL path appended to the route. In this example: /newEntity/find
+* `before` : is middleware that enforces RBAC security for that route endpoint. If no security is needed for that specific endpoint, remove the `before`. This does NOT removed the need to authenticate, it only addresses the endpoint authorization.
+* `handler`: is the function within the class that handles the incoming requres.
+
+It is possible to add any route needed and when the application starts, it will automatically create the route and the `routeRoles` needed to grant access to the route (security roles still need to be added separately covered in security).
+
+> [!important]  
+> There is currently an issue with GET methods. The workaround is to put any new GET methods before the GET method with `/:id?` that is defined by default.
+
 
 ### Services
 
