@@ -99,7 +99,7 @@ Services is where all business logic should be placed. These services can be use
 Services when used in conjunction with a domain, provide many pieces of functionality to interact with collections within Mongo.
 
 ### Domains
-Domains are the core of how the data store, Mongo, is used defined. The generated domain file has created and updated timestamps and 2 properties for created by and updated by and `_id` is included by default. All other properties/fields, indices, aggregates, etc. will need to be defined by the developer
+Domains are the core of how the data store, Mongo, is used and defined. The generated domain file has created and updated timestamps, 2 properties for created by and updated by and `_id` is included by default. All other properties/fields, indices, aggregates, etc. will need to be defined by the developer
 
 
 
