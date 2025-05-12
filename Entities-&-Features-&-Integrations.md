@@ -67,7 +67,7 @@ let routes = {
 This means a subsequent entity structure will need to reside within a `subRoute` directory that is within the `newEntity` folder. While this is possible, it is encouraged to NOT do this unless absolutely necessary. 
 
 ### Controllers
-Controllers are used to define individual routes enabling CRUD operations and any other needed endpoints specific to the entity. 
+Controllers are used to define individual routes enabling CRUD operations and any other needed endpoints specific to the entity. Controllers should have no business logic other than validating input before using the coupled service. While it is possible to place business logic within the Controller, services are made for reused across the application where controllers are not.
 > [!note]
 There is more flexibility with **Features** which will be covered later in this doc. 
 
