@@ -94,7 +94,7 @@ It is possible to add any route needed and when the application starts, it will 
 
 
 ### Services
-Services is where all business logic should be placed. These services can be used throughout the application and while this portion is specific to entities that have API routes consuming them, APIs are just one possible use of services. They can be used with the CLI interface or within features or integrations or in any other interface created. 
+Services are where all business logic should be placed. These services can be used throughout the application and while this portion is specific to entities that have API routes consuming them, APIs are just one possible use of a service. They can be used with the CLI interface or within features or integrations or in any other interface created. 
 
 Services when used in conjunction with a domain, provide many pieces of functionality to interact with collections within Mongo.
 
