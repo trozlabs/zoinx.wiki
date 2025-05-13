@@ -114,6 +114,10 @@ Features and Integrations do NOT have a domain and therefore don't extend from t
 ```js
 newEntity.new('681d431e613a6fd8616da522');
 ```
+***
+
+
+
 
 
 ### Domains
