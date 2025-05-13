@@ -104,15 +104,13 @@ Features and Integrations do NOT have a domain and therefore don't extend from t
 This function does something useful.
 
 ### Parameters
-- `param1`:  The first parameter.
-- `param2`:  The second parameter.
-
-### Return Value
--  Returns a value.
+- `id`:  ID property of record/document in Mongo which is the same as the _id property.
+-  Returns a document if found otherwise returns undefined.
 
 ### Example Usage
-```python
-
+```
+newEntity.get(681d431e613a6fd8616da522);
+```
 
 
 ### Domains
