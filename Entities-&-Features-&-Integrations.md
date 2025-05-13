@@ -105,11 +105,11 @@ Features and Integrations do NOT have a domain and therefore don't extend from t
 > ### Function $\textsf{\color{#ffda33}{get()}}$
 > Retrieves a document based on ID provided
 
-| Param | Type | Description |
-| --- | --- | --- |
-| `id` | string| ID property of document in Mongo which is the same as the _id property. |
+| Param | Type | Required | Description |
+| --- | --- | --- | --- |
+| `id` | string | [x] |ID property of document in Mongo which is the same as the _id property. |
 ||||
-| return | object | Will be undefined if nothing is found. |
+| return | object | |Will be undefined if nothing is found. |
 
 > ### $\textsf{\color{#ffda33}{Example Usage}}$
 > ```js
