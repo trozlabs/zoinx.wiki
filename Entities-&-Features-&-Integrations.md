@@ -100,6 +100,18 @@ Services when used in conjunction with a domain, provide many pieces of function
 > [!note]
 Features and Integrations do NOT have a domain and therefore don't extend from the Service class.
 
+### Description
+This function does something useful.
+
+### Parameters
+- `param1`:  The first parameter.
+- `param2`:  The second parameter.
+
+### Return Value
+-  Returns a value.
+
+### Example Usage
+```python
 
 
 
