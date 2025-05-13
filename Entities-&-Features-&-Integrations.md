@@ -110,16 +110,33 @@ Features and Integrations do NOT have a domain and therefore don't extend from t
 
 | Param | Type | Required | Description |
 | --- | --- | --- | --- |
-| `id` | string | [x] |ID property of document in Mongo which is the same as the _id property. |
+| `id` | string | [x] |ID property of document in Mongo, same as the _id property |
 ||||
-| return | object | |Will be undefined if nothing is found. |
+| return | object | |Will be undefined if nothing is found |
 
 > ### $\textsf{\color{#ffda33}{Example Use}}$
 > ```js
 > newEntity.get('681d431e613a6fd8616da522');
 > ```
-***
 
+
+***
+> ### Function $\textsf{\color{#ffda33}{save()}}$
+> Saves the passed in JSON document to Mongo. If the ID is empty the document is created, if the ID is supplied the document is updated. If and ID is supplied and that doc can not be found, it will return undefined.
+
+| Param | Type | Required | Description |
+| --- | --- | --- | --- |
+| `body` | object | [x] | JSON document to be saved |
+| `session` | object | [x] | User session identifying who is making changes |
+| `id` | string | [] | ID property of document in Mongo, same as the _id property |
+||||
+| return | object | |Will be undefined if nothing is found |
+
+> ### $\textsf{\color{#ffda33}{Example Use}}$
+> ```js
+> newEntity.save({}, {});
+> ```
+***
 
 
 
