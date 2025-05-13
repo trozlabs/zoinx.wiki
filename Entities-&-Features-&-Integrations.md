@@ -102,7 +102,7 @@ Features and Integrations do NOT have a domain and therefore don't extend from t
 
 
 ***
-> Function
+> **Function**
 > **get() retrieves a document based on ID provided**
 
 | Param | Type | Description |
@@ -111,7 +111,7 @@ Features and Integrations do NOT have a domain and therefore don't extend from t
 ||||
 | return | object | Will be undefined if nothing is found. |
 
-> Example Usage
+> **Example Usage**
 > ```js
 > newEntity.new('681d431e613a6fd8616da522');
 > ```
