@@ -102,8 +102,8 @@ Features and Integrations do NOT have a domain and therefore don't extend from t
 
 
 ***
-> ### $\textsf{\color{#ffda33}{Function}}$
-> **get()** retrieves a document based on ID provided
+> ### Function $\textsf{\color{#ffda33}{get()}}$
+> Retrieves a document based on ID provided
 
 | Param | Type | Description |
 | --- | --- | --- |
