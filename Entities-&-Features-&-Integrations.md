@@ -100,22 +100,16 @@ Services when used in conjunction with a domain, provide many pieces of function
 > [!note]
 Features and Integrations do NOT have a domain and therefore don't extend from the Service class.
 
-| Function | get() ||
+| Function | **get()** ||
+||||
 | --- | --- | --- |
 | `id` | string| ID property of document in Mongo which is the same as the _id property. |
-||||
 | return | object | Will be undefined if nothing is found. |
 > Example Usage
 ```js
 newEntity.new('681d431e613a6fd8616da522');
 ```
 
-|**get()**| | 
-|:-----|:-----|:-----
-|param|type|description
-|id|string|ID property of document in Mongo which is the same as the \_id property.
-| | | 
-|returns|object|Will be undefined if nothing is found.
 
 ### Domains
 Domains are the core of how the data store, Mongo, is used and defined. The generated domain file has created and updated timestamps, 2 properties for created by and updated by and `_id` is included by default. All other properties/fields, indices, aggregates, etc. will need to be defined by the developer
