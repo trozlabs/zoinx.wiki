@@ -128,7 +128,7 @@ Features and Integrations do NOT have a domain and therefore don't extend from t
 | --- | --- | --- | --- |
 | `body` | object | [x] | JSON document to be saved |
 | `session` | object | [x] | User session identifying who is making changes |
-| `id` | string | [] | ID property of document in Mongo, same as the _id property |
+| `id` | string | [ ] | ID property of document in Mongo, same as the _id property |
 ||||
 | return | object | |Will be undefined if nothing is found |
 
