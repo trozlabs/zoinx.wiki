@@ -102,7 +102,8 @@ Features and Integrations do NOT have a domain and therefore don't extend from t
 
 
 ***
-- [ ] **get() retrieves a document based on ID provided**
+> Function
+> **get() retrieves a document based on ID provided**
 
 | Param | Type | Description |
 | --- | --- | --- |
