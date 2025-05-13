@@ -100,27 +100,15 @@ Services when used in conjunction with a domain, provide many pieces of function
 > [!note]
 Features and Integrations do NOT have a domain and therefore don't extend from the Service class.
 
-```
-.----------------------------------.
-| get()                            |
-+----+------------------+----------+
-| Parameters                       |
-+----+------------------+----------+
-|  1 | id -> string     |  ID property of document in Mongo which is the same as the _id property.  |
-+----+------------------+----------+
-| Returns                          |
-+----+------------------+----------+
-| Document or undefined            |
-'----+------------------+----------'
-```
->> Example Usage
-
-
-| get() |||
+| Function | get() ||
 | --- | --- | --- |
 | `id` | sting| ID property of document in Mongo which is the same as the _id property. |
+| `id` | sting| ID property of document in Mongo which is the same as the _id property. |
 | return | object | Will be undefined if nothing is found. |
-
+> Example Usage
+```js
+newEntity.new(681d431e613a6fd8616da522);
+```
 
 
 ### Domains
