@@ -105,7 +105,7 @@ Features and Integrations do NOT have a domain and therefore don't extend from t
 
 
 ***
-> ### Function $\textsf{\color{#ffda33}{get()}}$
+> **Function** $\textsf{\color{#ffda33}{get()}}$<br/>
 > Retrieves a document based on ID provided
 
 | Param | Type | Required | Description |
@@ -114,14 +114,14 @@ Features and Integrations do NOT have a domain and therefore don't extend from t
 ||||
 | return | object | |Will be undefined if nothing is found |
 
-> ### $\textsf{\color{#ffda33}{Example Use}}$
+> $\textsf{\color{#ffda33}{Example Use}}$<br/>
 > ```js
 > newEntity.get('681d431e613a6fd8616da522');
 > ```
 
 
 ***
-> ### Function $\textsf{\color{#ffda33}{save()}}$
+> **Function** $\textsf{\color{#ffda33}{save()}}$<br/>
 > Saves the passed in JSON document to Mongo. If the ID is empty the document is created, if the ID is supplied the document is updated. If and ID is supplied and that doc can not be found, it will return undefined.
 
 | Param | Type | Required | Description |
@@ -132,7 +132,7 @@ Features and Integrations do NOT have a domain and therefore don't extend from t
 ||||
 | return | object | |Will be undefined if nothing is found |
 
-> ### $\textsf{\color{#ffda33}{Example Use}}$
+> $\textsf{\color{#ffda33}{Example Use}}$<br/>
 > ```js
 > newEntity.save({}, {});
 > ```
