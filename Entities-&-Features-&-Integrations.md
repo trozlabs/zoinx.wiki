@@ -102,7 +102,7 @@ Features and Integrations do NOT have a domain and therefore don't extend from t
 
 
 ***
-<font color="green">Function</font><br/>
+<b style='color:red'>Function</b><br/>
 **get() retrieves a document based on ID provided**
 
 | Param | Type | Description |
