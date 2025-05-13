@@ -122,10 +122,10 @@ newEntity.get(681d431e613a6fd8616da522);
 | return | Doc or undefined |   |
 
 
-| Command | Description ||
+| get() |||
 | --- | --- | --- |
-| `git status` | List all *new or modified* files ||
-| `git diff` | Show file differences that **haven't been** staged ||
+| `id` | sting| ID property of document in Mongo which is the same as the _id property. |
+| return | object | Will be undefined if nothing is found. |
 
 
 
