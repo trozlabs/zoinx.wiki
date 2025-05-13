@@ -102,7 +102,7 @@ Features and Integrations do NOT have a domain and therefore don't extend from t
 
 
 ***
-${\textnormal{\color{green}Function}}$<br/>
+<font color="green">Function</font><br/>
 **get() retrieves a document based on ID provided**
 
 | Param | Type | Description |
