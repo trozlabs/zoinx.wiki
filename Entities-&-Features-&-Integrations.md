@@ -100,14 +100,14 @@ Services when used in conjunction with a domain, provide many pieces of function
 > [!note]
 Features and Integrations do NOT have a domain and therefore don't extend from the Service class.
 
-### Description
-This function does something useful.
+>> Description
+get() returns the Mongo document with matching value.
 
-### Parameters
-- `id`:  ID property of record/document in Mongo which is the same as the _id property.
+>> Parameters
+- `id`:  ID property of document in Mongo which is the same as the _id property.
 -  Returns a document if found otherwise returns undefined.
 
-### Example Usage
+>> Example Usage
 ```
 newEntity.get(681d431e613a6fd8616da522);
 ```
