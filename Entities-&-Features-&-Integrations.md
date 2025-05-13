@@ -107,7 +107,7 @@ Features and Integrations do NOT have a domain and therefore don't extend from t
 
 | Param | Type | Required | Description |
 | --- | --- | --- | --- |
-| `id` | string | [x] |ID property of document in Mongo which is the same as the _id property. |
+| `id` | string | - [x] |ID property of document in Mongo which is the same as the _id property. |
 ||||
 | return | object | |Will be undefined if nothing is found. |
 
