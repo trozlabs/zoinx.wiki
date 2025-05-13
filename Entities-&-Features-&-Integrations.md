@@ -100,7 +100,10 @@ Services when used in conjunction with a domain, provide many pieces of function
 > [!note]
 Features and Integrations do NOT have a domain and therefore don't extend from the Service class.
 
-</br>
+
+
+
+
 ***
 > ### Function $\textsf{\color{#ffda33}{get()}}$
 > Retrieves a document based on ID provided
