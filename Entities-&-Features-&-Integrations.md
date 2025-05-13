@@ -39,7 +39,7 @@ When using the Zoinx CLI, this line will create all 6 entity files with the supp
 All entity controllers come with 5 routes defined covering the 4 CRUD operations plus a `find` operation. Find supports filtering, sorting, paging, offsets and specified properties to return if provided. Find will supply all properties of the entity if no `select` query param is supplied. 
 
 Within `index.js`, routes are defined and shouldn't be changed unless multiple routes are desired. The route shown below is the default manner they are defined and all other files, service, domain, etc., will need to be in the same folder as the `index.js` & `route.js`.
-```
+```js
 let routes = {
     NewEntity: {
         base: '/newEntity',
@@ -50,7 +50,7 @@ let routes = {
 ```
 
 It is possible to define multiple routes within the `index.js` but the path structure will need to be produces within the file/directory structure. 
-```
+```js
 let routes = {
     NewEntity: {
         base: '/newEntity',
@@ -71,7 +71,7 @@ Controllers are used to define individual routes enabling CRUD operations and an
 > [!note]
 There is more flexibility with **Features** which will be covered later in this doc. 
 
-```
+```js
 route = '/newEntity';
 routes = [
     new Route({ method: 'get',      path: '/find',      before: [VerifyAuth],      handler: 'find' }),
