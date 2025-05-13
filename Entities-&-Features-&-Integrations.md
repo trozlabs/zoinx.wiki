@@ -102,7 +102,7 @@ Features and Integrations do NOT have a domain and therefore don't extend from t
 
 
 ***
-> ### $\textsf{\color{#33b5ff}{Function}}$
+> ### $\textsf{\color{#ffda33}{Function}}$
 > **get()** retrieves a document based on ID provided
 
 | Param | Type | Description |
@@ -111,7 +111,7 @@ Features and Integrations do NOT have a domain and therefore don't extend from t
 ||||
 | return | object | Will be undefined if nothing is found. |
 
-> **Example Usage**
+> ### $\textsf{\color{#ffda33}{Example Usage}}$
 > ```js
 > newEntity.new('681d431e613a6fd8616da522');
 > ```
