@@ -102,8 +102,7 @@ Features and Integrations do NOT have a domain and therefore don't extend from t
 
 
 ***
-### $\textsf{\color{#f48522}{Phase 1.}}$
-<b style='color:red'>Function</b><br/>
+### $\textsf{\color{#33b5ff}{Function}}$
 **get() retrieves a document based on ID provided**
 
 | Param | Type | Description |
