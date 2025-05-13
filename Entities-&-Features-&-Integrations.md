@@ -113,6 +113,17 @@ get() returns the Mongo document with matching value.
 newEntity.get(681d431e613a6fd8616da522);
 ```
 
+.------------------------------.
+|            Basket            |
++----+-----------------+-------+
+| Id | Name            | Price |
++----+-----------------+-------+
+|  1 | Dummy product 1 |  24.4 |
+|  2 | Dummy product 2 |  21.2 |
+|  3 | Dummy product 3 |  12.3 |
++----+-----------------+-------+
+|    | Total           |  57.9 |
+'----+-----------------+-------'
 
 ### Domains
 Domains are the core of how the data store, Mongo, is used and defined. The generated domain file has created and updated timestamps, 2 properties for created by and updated by and `_id` is included by default. All other properties/fields, indices, aggregates, etc. will need to be defined by the developer
