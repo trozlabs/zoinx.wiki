@@ -175,7 +175,53 @@ Features and Integrations do NOT have a domain and therefore don't extend from t
 >         "roles": [
 >             "Special"
 >         ]
->     });
+>     }
+> );
+> ```
+***
+
+> **Function** $\textsf{\color{#ffda33}{getFindQueryParams()}}$<br/>
+> Fills Mongo query options from Request query params: filters, sorting, limit, offset, select(covered later in doc).
+
+| Param | Type | Required | Description |
+| --- | --- | --- | --- |
+| `req` | object | [x] | Requst object provided from ExpressJS |
+||||
+| return | object | | |
+
+> $\textsf{\color{#ffda33}{Example Use}}$<br/>
+> ```js
+> newEntity.getFindQueryParams(`request object`);
+> ```
+***
+
+> **Function** $\textsf{\color{#ffda33}{find()}}$<br/>
+> Finds documents with selection criteria, paging controls
+
+| Param | Type | Required | Description |
+| --- | --- | --- | --- |
+| `queryParams` | object | [x] | Object containing: filters, sorting, limit, offset, select |
+||||
+| return | [records] | | |
+
+> $\textsf{\color{#ffda33}{Example Use}}$<br/>
+> ```js
+> newEntity.find({"filters": {}, "sort": {}, "limit": 10, "offset": 0, "select": {}});
+> ```
+***
+
+> **Function** $\textsf{\color{#ffda33}{count()}}$<br/>
+> Counts documents with selection criteria similar to find.
+
+| Param | Type | Required | Description |
+| --- | --- | --- | --- |
+| `queryParams` | object | [x] | Object containing: filters, sorting, limit, offset, select |
+||||
+| return | number | | |
+
+> $\textsf{\color{#ffda33}{Example Use}}$<br/>
+> ```js
+> newEntity.count({"filters": {}, "sort": {}, "limit": 10, "offset": 0, "select": {}});
 > ```
 
 
