@@ -116,7 +116,7 @@ Features and Integrations do NOT have a domain and therefore don't extend from t
 
 > $\textsf{\color{#ffda33}{Example Use}}$<br/>
 > ```js
-> newEntity.get('681d431e613a6fd8616da522');
+> newEntityService.get('681d431e613a6fd8616da522');
 > ```
 
 
@@ -134,7 +134,7 @@ Features and Integrations do NOT have a domain and therefore don't extend from t
 
 > $\textsf{\color{#ffda33}{Example Use}}$<br/>
 > ```js
-> newEntity.save({
+> newEntityService.save({
 >         "first_name:": "Jimmy",
 >         "last_name: "Jam"
 >     }, {
@@ -144,7 +144,7 @@ Features and Integrations do NOT have a domain and therefore don't extend from t
 >         ]
 >     });
 > or
-> newEntity.save({
+> newEntityService.save({
 >         "first_name:": "Jimmy",
 >         "last_name: "Jam"
 >     }, {
@@ -170,7 +170,7 @@ Features and Integrations do NOT have a domain and therefore don't extend from t
 
 > $\textsf{\color{#ffda33}{Example Use}}$<br/>
 > ```js
-> newEntity.remove('681d431e613a6fd8616da522', {
+> newEntityService.remove('681d431e613a6fd8616da522', {
 >         "user": "Sam Iam (userId)",
 >         "roles": [
 >             "Special"
@@ -191,7 +191,7 @@ Features and Integrations do NOT have a domain and therefore don't extend from t
 
 > $\textsf{\color{#ffda33}{Example Use}}$<br/>
 > ```js
-> newEntity.getFindQueryParams(`request object`);
+> newEntityService.getFindQueryParams(`request object`);
 > ```
 ***
 
@@ -206,7 +206,7 @@ Features and Integrations do NOT have a domain and therefore don't extend from t
 
 > $\textsf{\color{#ffda33}{Example Use}}$<br/>
 > ```js
-> newEntity.find({"filters": {}, "sort": {}, "limit": 10, "offset": 0, "select": {}});
+> newEntityService.find({"filters": {}, "sort": {}, "limit": 10, "offset": 0, "select": {}});
 > ```
 ***
 
@@ -221,7 +221,7 @@ Features and Integrations do NOT have a domain and therefore don't extend from t
 
 > $\textsf{\color{#ffda33}{Example Use}}$<br/>
 > ```js
-> newEntity.count({"filters": {}, "sort": {}, "limit": 10, "offset": 0, "select": {}});
+> newEntityService.count({"filters": {}, "sort": {}, "limit": 10, "offset": 0, "select": {}});
 > ```
 
 
