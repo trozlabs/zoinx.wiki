@@ -223,7 +223,21 @@ Features and Integrations do NOT have a domain and therefore don't extend from t
 > ```js
 > newEntityService.count({"filters": {}, "sort": {}, "limit": 10, "offset": 0, "select": {}});
 > ```
+***
 
+> **Function** $\textsf{\color{#ffda33}{distinctList()}}$<br/>
+> Get a distinct list of values for the specified property name.
+
+| Param | Type | Required | Description |
+| --- | --- | --- | --- |
+| `propName` | string | [x] | Name of the property get a unique list of |
+||||
+| return | [Object] | | |
+
+> $\textsf{\color{#ffda33}{Example Use}}$<br/>
+> ```js
+> newEntityService.distinctList('propertyName');
+> ```
 
 
 ***
