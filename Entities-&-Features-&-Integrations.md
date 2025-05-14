@@ -134,7 +134,27 @@ Features and Integrations do NOT have a domain and therefore don't extend from t
 
 > $\textsf{\color{#ffda33}{Example Use}}$<br/>
 > ```js
-> newEntity.save({}, {});
+> newEntity.save({
+>         "first_name:": "Jimmy",
+>         "last_name: "Jam"
+>     }, {
+>         "user": "Sam Iam (userId)",
+>         "roles": [
+>             "Special"
+>         ]
+>     });
+> or
+> newEntity.save({
+>         "first_name:": "Jimmy",
+>         "last_name: "Jam"
+>     }, {
+>         "user": "Sam Iam (userId)",
+>         "roles": [
+>             "Special"
+>         ]
+>     },
+>     '681d431e613a6fd8616da522'
+> );
 > ```
 ***
 
