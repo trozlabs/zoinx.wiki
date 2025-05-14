@@ -103,7 +103,7 @@ Features and Integrations do NOT have a domain and therefore don't extend from t
 
 
 
-
+### Service Functions, Provided
 ***
 > **Function** $\textsf{\color{#ffda33}{get()}}$<br/>
 > Retrieves a document based on ID provided
@@ -158,9 +158,29 @@ Features and Integrations do NOT have a domain and therefore don't extend from t
 > ```
 ***
 
+> **Function** $\textsf{\color{#ffda33}{remove()}}$<br/>
+> Removes/deletes a document based on ID provided
+
+| Param | Type | Required | Description |
+| --- | --- | --- | --- |
+| `id` | string | [x] |ID property of document in Mongo, same as the _id property |
+| `session` | object | [x] | User session identifying who is making changes |
+||||
+| return | object | | |
+
+> $\textsf{\color{#ffda33}{Example Use}}$<br/>
+> ```js
+> newEntity.remove('681d431e613a6fd8616da522', {
+>         "user": "Sam Iam (userId)",
+>         "roles": [
+>             "Special"
+>         ]
+>     });
+> ```
 
 
 
+***
 ### Domains
 Domains are the core of how the data store, Mongo, is used and defined. The generated domain file has created and updated timestamps, 2 properties for created by and updated by and `_id` is included by default. All other properties/fields, indices, aggregates, etc. will need to be defined by the developer
 
