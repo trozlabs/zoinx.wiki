@@ -269,6 +269,21 @@ Features and Integrations do NOT have a domain and therefore don't extend from t
 > ```js
 > newEntityService.updateMany({"filters": {}}, "James");
 > ```
+***
+
+> **Function** $\textsf{\color{#ffda33}{deleteMany()}}$<br/>
+> Takes a filter used to find records that need to be deleted. 
+
+| Param | Type | Required | Description |
+| --- | --- | --- | --- |
+| `queryParams` | object | [x] | Object containing filters, used to find the records to be deleted |
+||||
+| return | [Object] | | |
+
+> $\textsf{\color{#ffda33}{Example Use}}$<br/>
+> ```js
+> newEntityService.deleteMany({"filters": {}});
+> ```
 
 
 ***
