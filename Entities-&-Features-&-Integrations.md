@@ -284,6 +284,21 @@ Features and Integrations do NOT have a domain and therefore don't extend from t
 > ```js
 > newEntityService.deleteMany({"filters": {}});
 > ```
+***
+
+> **Function** $\textsf{\color{#ffda33}{createDomainObject()}}$<br/>
+> This creates an object defined in the domain class. Properties in the object must match the properties in the domain to ensure correct mapping and assignment.
+
+| Param | Type | Required | Description |
+| --- | --- | --- | --- |
+| `dataObj` | object | [x] | Object that contains properties to be placed into the domain model |
+||||
+| return | object | | |
+
+> $\textsf{\color{#ffda33}{Example Use}}$<br/>
+> ```js
+> newEntityService.createDomainObject({});
+> ```
 
 
 ***
