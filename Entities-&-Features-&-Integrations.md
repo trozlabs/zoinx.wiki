@@ -238,7 +238,21 @@ Features and Integrations do NOT have a domain and therefore don't extend from t
 > ```js
 > newEntityService.distinctList('propertyName');
 > ```
+***
 
+> **Function** $\textsf{\color{#ffda33}{insertMany()}}$<br/>
+> Takes an array of object the domain will take and batch insert into the Mongo DB.
+
+| Param | Type | Required | Description |
+| --- | --- | --- | --- |
+| `rawObjects` | [objects] | [x] | Array of objects that should be based on the domain model. |
+||||
+| return | [Object] | | |
+
+> $\textsf{\color{#ffda33}{Example Use}}$<br/>
+> ```js
+> newEntityService.insertMany([{name: "Jimmy"},{name: "John"}]);
+> ```
 
 ***
 ### Domains
