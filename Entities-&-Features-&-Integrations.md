@@ -253,6 +253,23 @@ Features and Integrations do NOT have a domain and therefore don't extend from t
 > ```js
 > newEntityService.insertMany([{name: "Jimmy"},{name: "John"}]);
 > ```
+***
+
+> **Function** $\textsf{\color{#ffda33}{updateMany()}}$<br/>
+> Takes an array of object the domain will take and batch insert into the Mongo DB.
+
+| Param | Type | Required | Description |
+| --- | --- | --- | --- |
+| `queryParams` | object | [x] | Object containing filters, used to find the records to update. If no valid filter is provide, it will return nothing |
+| `updateValue` | any | [x] | The value to be saved to all documents found with queryParams. The value can be any data type |
+||||
+| return | [Object] | | |
+
+> $\textsf{\color{#ffda33}{Example Use}}$<br/>
+> ```js
+> newEntityService.updateMany({"filters": {}}, "James");
+> ```
+
 
 ***
 ### Domains
