@@ -1,0 +1,1 @@
+FPOOP is the approach of combining the best parts of Functional Programming (FP) with Object Oriented Programming (OOP).
