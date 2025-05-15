@@ -299,7 +299,20 @@ Features and Integrations do NOT have a domain and therefore don't extend from t
 > ```js
 > newEntityService.createDomainObject({});
 > ```
+***
 
+> **Function** $\textsf{\color{#ffda33}{getDomainTemplate()}}$<br/>
+> Provides an object with empty values based on the domain definition.
+
+| Param | Type | Required | Description |
+| --- | --- | --- | --- |
+||||
+| return | object | | |
+
+> $\textsf{\color{#ffda33}{Example Use}}$<br/>
+> ```js
+> newEntityService.getDomainTemplate();
+> ```
 
 ***
 ### Domains
