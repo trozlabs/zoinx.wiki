@@ -168,7 +168,7 @@ Features and Integrations do NOT have a domain and therefore don't extend from t
 - **`createDomainObject(dataObj)`** – Build an object from `getDomainTemplate()` and overlay `dataObj`.
 - **`getDomainTemplate()`** – Returns a default object from the domain’s Mongoose schema (property names and default types: string→'', number→0, object→{}, array→[], boolean→false; skips `created_user`/`updated_user`).
 
-****
+***
 
 > **Function** $\textsf{\color{#ffda33}{get()}}$<br/>
 > Retrieves a document based on ID provided
@@ -184,6 +184,7 @@ Features and Integrations do NOT have a domain and therefore don't extend from t
 > newEntityService.get('681d431e613a6fd8616da522');
 > ```
 
+***
 
 > **Function** $\textsf{\color{#ffda33}{save()}}$<br/>
 > Saves the passed in JSON document to Mongo. If the ID is empty the document is created, if the ID is supplied the document is updated. If and ID is supplied and that doc can not be found, it will return undefined.
@@ -379,10 +380,42 @@ Features and Integrations do NOT have a domain and therefore don't extend from t
 > ```
 
 ***
-### Domains
+### Domain
 Domains are the core of how the data store, Mongo, is used and defined. The generated domain file has created and updated timestamps, 2 properties for created by and updated by and `_id` is included by default. All other properties/fields, indices, aggregates, etc. will need to be defined by the developer
 
+**File:** `Domain.js`
 
+Domain wraps a single Mongoose model and implements get/list/find/save/remove and bulk operations. Used by **Service**.
+
+**Constructor**
+- **`constructor(Domain)`** – `Domain` is the Mongoose model (schema) class.
+
+**Read / list**
+- **`get(id)`** – `this.#Domain.findById(id).select('-__v')`. Sets a telemetry event.
+- **`list()`** – `this.#Domain.find().select('-__v')`. Sets a telemetry event.
+
+**Query**
+- **`find(queryParams, count, deleteMany, updateMany)`**  
+  - `queryParams`: `{ filters, sorters, select, limit, offset }`.  
+  - Applies sort, skip(offset), limit (default 500), select.  
+  - **filters**: Supports numeric operators (=, !=, >, <, >=, <=), date (and `between`), and generic (in, !in, between, regex, equals).  
+  - If `count` true: uses `countDocuments()`.  
+  - If `deleteMany` true: uses `deleteMany()`.  
+  - If `updateMany` true: returns the query (for chaining `.updateMany(updateValue)`).  
+  - Otherwise returns `thisMdl.exec()`.
+
+**Write**
+- **`save(doc, id)`** – Update by id (with `__v` increment) or insert new document (assigns `_id`).
+- **`remove(id)`** – `findByIdAndDelete(id)`.
+- **`insertMany(rawObjects)`** – Mongoose `insertMany`.
+- **`updateMany(filters, updateValue)`** – Builds find with filters then `.updateMany(updateValue)`.
+
+**Telemetry**
+- **`telemetryEvent`** (getter) – Last set telemetry event for the current operation.
+
+
+
+***
 
 ## How to Use Features
 
