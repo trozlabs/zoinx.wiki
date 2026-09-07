@@ -35,7 +35,7 @@ Unified Testing Approach is aimed at simplifying testing for the developer but a
 
 ***
 
-### Testing Configuration
+## Testing Configuration
 There are a number of levels of configuration but the first, configuration for the application. Using the Zoinx installer application, it will create an `AppConfig.js` file which holds a number of configurations but it also creates a testing configuration for each environment. 
 ```js
 global.testingConfig = {
@@ -80,7 +80,7 @@ Any process that uses these (app, Zoinx CLI, TestRunner) gets the same testing c
 
 ***
 
-### TestHarness
+## TestHarness
 `TestHarness` wraps a class or function so that when methods are called, the framework:
 
 1. Runs the real method.
@@ -133,7 +133,7 @@ For a single function, you can pass the function and (if needed) a second argume
 
 ***
 
-### Adding testing to a new class or function
+## Adding testing to a new class or function
 1. **Wrap** the export with `TestHarness`:
    - `module.exports = TestHarness(MyClass);` or
    - `module.exports = TestHarness(myFunction, testConfig);`
@@ -148,7 +148,7 @@ Ensure the app (or TestRunner) has loaded config so that `initTesting()` has run
 
 ***
 
-### Test configuration (`testConfig`)
+## Test configuration (`testConfig`)
 Each key in `testConfig` is a **method name**. The value describes **input** and **output** for that method. For a full reference of the config string DSL (syntax, types, and options).
 
 **Structure**
@@ -233,7 +233,7 @@ static testConfig = {
 
 ***
 
-### Testing DSL
+## Testing DSL
 Configuration based testing is at the core of Unified Testing and to provide the flexibility needed, we have created a Domain Specific Language (DSL). This DSL is heavily based on Regular Expressions so if a developer is accustomed to RegExp use will seem understandable. If a developer is new to RegExp it might seem difficult. This guide aims to be helpful to both audiences. 
 
 Unified Testing is used to check input/output data types and can also validate those incoming and out going values. This is not just an IDE trick transpiling to real JS that loses all "extra" functionality. Unified Testing provides useful information on what is happening with methods in regular testing approaches but also at runtime in any environment. 
@@ -255,7 +255,7 @@ INFO: [TEST] [12/31/1999, 11:59:59 PM] [MyClass.simpleFunction] -- ********** Fu
 ```
 ***
 
-### Testing Input Parameters
+## Testing Input Parameters
 
 Why do we test input parameters? We want to know the data sent to a method/function is the type expected but Unified Testing can also check the actual values. This validation will help to catch unexpected values that might be an edge case or environment specific data.
 
@@ -291,7 +291,7 @@ This example shows for param _`options`_ it should be an object of type _`creds`
 ![Test Config - Complex Object](https://github.com/trozlabs/zoinx/blob/main/images/objectComplextInput.png)
 ***
 
-### Verify DSL Configuration
+## Verify DSL Configuration
 The TestRunner CLI tool is available to test input/output test configurations. This only parses the config but does show the resulting JSON object. Here is an example of running the CLI to test the configuration input.
 ```shell
 node ./bin/TestRunner.js 'vtc--req=><object<IncomingMessage> required=:[{"client.server": "object", "params": "object"}]>'
@@ -402,7 +402,7 @@ You can place testConfigs anywhere they are needed within the project but you wi
 
 ***
 
-### Running tests
+## Running tests
 **npm scripts**
 
 | Script | Command | Description |
@@ -457,7 +457,7 @@ node ./bin/TestRunner.js 'vtc--value?=><string>'
 
 ***
 
-### Unit Testing Scenarios
+## Unit Testing Scenarios
 Scenario tests call real methods with fixed inputs and assert whether the run should “pass” or “fail” (e.g. invalid input).
 
 **Scenario JSON layout**
@@ -531,7 +531,7 @@ This exercises `AppStatics.StringToBoolean` and `AppStatics.ObjectsDiff` with th
 
 ***
 
-### Summary
+## Summary
 
 | Concept | Purpose |
 |--------|----------|
