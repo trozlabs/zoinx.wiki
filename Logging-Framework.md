@@ -441,6 +441,23 @@ These methods call the global `console` directly; they do not go through the str
     - Logs method, URL, params, query, and body.
     - Calls `next()`.
 
+
+***
+
+## `logger/index` exports
+
+**File:** `logger/index.js`
+
+Re-exports key logging components:
+
+- **`exports.Log`** – `./Log.js`
+- **`exports.Logger`** – `./Logger.js`
+- **`exports.WatchedFile`** – `./WatchedFile.js`
+- **`exports.StreamCollector`** – `./StreamCollector.js`
+- **`exports.destination`** – `./destination` (index of destination types)
+- **`exports.Destination`**, **`exports.ConsoleDestination`**, **`exports.WorkerDestination`** – direct exports for core destinations
+
+
 ***
 
 ## Destinations (Console, File, Worker, Kafka)
@@ -635,21 +652,6 @@ Sends error and warning logs to Kafka, with optional encryption and fallback per
   - On failure, logs via `Log.error(e)` (from `../../log/Log`).
 
 ***
-
-## `logger/index` exports
-
-**File:** `logger/index.js`
-
-Re-exports key logging components:
-
-- **`exports.Log`** – `./Log.js`
-- **`exports.Logger`** – `./Logger.js`
-- **`exports.WatchedFile`** – `./WatchedFile.js`
-- **`exports.StreamCollector`** – `./StreamCollector.js`
-- **`exports.destination`** – `./destination` (index of destination types)
-- **`exports.Destination`**, **`exports.ConsoleDestination`**, **`exports.WorkerDestination`** – direct exports for core destinations
-
----
 
 # Summary
 | Export / Module                          | Purpose |
