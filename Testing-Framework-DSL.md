@@ -112,8 +112,7 @@ result=><string, expectedOut=:["hello"]>
 
 ---
 
-### 4.2 `required=:[ ... ]` (input only, for objects)
-
+**`required=:[ ... ]` (input only, for objects)**
 Declares required **nested properties** (and their types) for an object parameter. The value must be a **JSON array of objects**. Each object has **one key** (property path) and **one value** (type or type with modifiers).
 
 **Format:**
@@ -145,8 +144,7 @@ req=><object required=:[{"secret*=string"}]>
 
 ---
 
-### 4.3 `acceptedValues=:[ ... ]` (input only)
-
+**`acceptedValues=:[ ... ]` (input only)**
 List of values that are **allowed** for this parameter. The value is a **JSON array**. Elements are parsed according to the parameter type (number, string, regex, etc.). For a single regex, use `/pattern/flags`; for a dynamic function, use `(path/to/module.functionName)`.
 
 - If **both** `acceptedValues` and `rejectedValues` are present, the parser may normalize to one or the other; in practice use one per parameter.
@@ -160,8 +158,7 @@ status=><string, acceptedValues=:["active","inactive","pending"]>
 
 ---
 
-### 4.4 `rejectedValues=:[ ... ]` (input only)
-
+**`rejectedValues=:[ ... ]` (input only)**
 List of values that are **disallowed**. Same array format as `acceptedValues`. Validation fails if the actual argument is in this list (or matches a regex/function in the list).
 
 **Example:**
@@ -172,14 +169,13 @@ role=><string, rejectedValues=:["superadmin"]>
 
 ---
 
-### 4.5 Masking: `*` on param name vs `*=` in `required`
-
+**Masking: `*` on param name vs `*=` in `required`**
 - **`*` on the parameter name** (e.g. `password*=><string>`): the **entire** parameter value is masked in logs (for strings, typically replaced with `*` characters).
 - **`*=` in `required`** (e.g. `{"secret*=string"}`): only that **nested property** is marked for masking when logging or storing test data.
 
 ---
 
-## 5. Minimal and default behavior
+## Minimal and default behavior
 
 - **No `=>` or nothing after `=>`**: Parser treats the parameter as type **string**.
 - **Empty `input` or `output`**: The framework uses a single config `<=><undefined>` for that slot.
@@ -187,7 +183,7 @@ role=><string, rejectedValues=:["superadmin"]>
 
 ---
 
-## 6. Examples (summary)
+## Examples (summary)
 
 | Config string | Meaning |
 |---------------|--------|
@@ -201,7 +197,7 @@ role=><string, rejectedValues=:["superadmin"]>
 
 ---
 
-## 7. Verifying a config string
+## Verifying a config string
 
 Use the TestRunner command **verifyTestConfig** (alias **vtc**) to parse and validate a single config string:
 
@@ -213,7 +209,7 @@ This helps debug syntax and type errors without running full tests.
 
 ---
 
-## 8. References
+## References
 
 - [Zoinx-Testing.md](./Zoinx-Testing.md) – TestHarness, scenario tests, TestRunner, `initTesting()`.
 - Zoinx source: `node_modules/zoinx/src/testing/ParseFunctionConfig.js` (parser), `TypeDefinitions.js` (types), `Test.js` (validation and masking).
