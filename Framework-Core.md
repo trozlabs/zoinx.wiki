@@ -86,6 +86,8 @@ let routes = {
 ```
 This means a subsequent entity structure will need to reside within a `subRoute` directory that is within the `newEntity` folder. While this is possible, it is encouraged to NOT do this unless absolutely necessary. 
 
+***
+
 ### Controllers
 Controllers are used to define individual routes enabling CRUD operations and any other needed endpoints specific to the entity. Controllers should have no business logic other than validating input before using the coupled service. While it is possible to place business logic within the Controller, services are made for reused across the application where controllers are not.
 > [!note]
@@ -443,7 +445,9 @@ Base class for field-based models (e.g. forms or DTOs). Uses a **`fields`** arra
 
 ***
 
-### APIError
+### Available with all 3 core concepts
+
+#### APIError
 
 **File:** `APIError.js`  
 **Base:** `Error`
@@ -466,7 +470,7 @@ Sets **summary** by range: 1xx “Hold on”, 2xx “Here you go”, 3xx “Go a
 
 ***
 
-### APIResponse
+#### APIResponse
 
 **File:** `APIResponse.js`
 
@@ -490,7 +494,7 @@ Standard response container for controller handlers. Data and errors are stored 
 
 ***
 
-### ResponseObj
+#### ResponseObj
 
 **File:** `ResponseObj.js`
 
@@ -503,6 +507,38 @@ Static helpers for building JSON response objects (alternative to **APIResponse*
 | **`getJsonMsgOnly(statusMsg, statusCode, errors)`** | Same shape with `dataCount: 0`, `data: []`. |
 | **`getJsonExMsg(exception, statusCode)`** | Response object with status and message from exception (message or string). |
 | **`omitProperties(objectList, subDoc, removeProps)`** | Returns list or single object with specified keys omitted; optional `subDoc` to take one sub-document. |
+
+***
+
+#### AppCache
+
+**File:** `AppCache.js`  
+**Base:** `NodeCache` (node-cache)
+
+In-memory cache with TTL. Extends **NodeCache** and keeps an internal time map for eviction order.
+
+**Constructor**
+- **`constructor(configObj)`** – Passes config to NodeCache; subscribes to `del`, `expired`, `flush` to keep internal map in sync.
+
+**Methods**
+- **`getEntry(key)`** – `this.get(key)`.
+- **`setEntry(key, value, ttl)`** – `this.set(key, value, ttl)`. On set failure (e.g. full), evicts oldest entry (by internal time map) and retries.
+- **`delEntry(key)`** – `this.del(key)`.
+
+***
+
+#### SchemaOptions
+
+**File:** `SchemaOptions.js`  
+**Export:** Class named `SchemaOptionsDefault` (exported as `SchemaOptions` from core index)
+
+Default Mongoose schema options for Zoinx entities.
+
+**Static properties**
+- **`timestamps`** – `{ createdAt: 'created_at', updatedAt: 'updated_at' }`.
+- **`toJSON`** – `{ virtuals: true, versionKey: false, transform }` where transform renames `_id` to `id` and deletes `_id`.
+
+Use as base options when defining Mongoose schemas so all entities share the same timestamp names and JSON shape.
 
 
 ***
