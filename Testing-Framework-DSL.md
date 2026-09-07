@@ -24,6 +24,13 @@ static testConfig = {
 
 Only methods listed in `testConfig` are instrumented by TestHarness.
 
+
+> [!important]  
+> If a test fails and ${\textsf{\color{orange}consoleOut}}$ is on, a message similar to the below will appear in the console.
+```css
+INFO: [TEST] [12/31/1999, 11:59:59 PM] [MyClass.simpleFunction] -- ********** Function parameters for simpleFunction passed 0 of 1 tests. ********** 
+```
+
 ---
 
 ## Config string format (grammar)
