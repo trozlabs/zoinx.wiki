@@ -443,11 +443,11 @@ These methods call the global `console` directly; they do not go through the str
 
 ***
 
-# Destinations (Console, File, Worker, Kafka)
+## Destinations (Console, File, Worker, Kafka)
 
 Zoinx’s logger routes `Log` objects to one or more **Destinations**. Each destination implements a common interface and can have its own filters, transformers, and configuration.
 
-## 8.1 Destination (base)
+### 8.1 Destination (base)
 **File:** `logger/destination/Destination.js`  
 **Export:** `module.exports = class Destination`
 
@@ -485,7 +485,7 @@ Base class for all destinations.
 Subclasses must implement `handle(log)`.
 
 
-## 8.2 ConsoleDestination
+### 8.2 ConsoleDestination
 
 **File:** `logger/destination/ConsoleDestination.js`  
 **Base:** `Destination`  
@@ -517,8 +517,8 @@ Writes logs to process stdout/stderr as colored lines.
 
 Writes **plain** log lines to a file, with optional rotation based on age and size.
 
-#### Configuration
 
+**Configuration**
 From `this.getConfig()`:
 
 - **`file`** – path of the log file (default `'logs/app.log'`).
@@ -526,8 +526,8 @@ From `this.getConfig()`:
 - **`maxSize`** – max size in bytes (default `1_048` in source, conceptually a small demo size).
 - **`rotationInterval`** – how often (ms) to check for rotation (default `10_000`).
 
-#### Constructor
 
+**Constructor**
 - **`new FileDestination(options={})`**
   - Calls `super`.
   - Normalizes config with defaults.
@@ -535,8 +535,8 @@ From `this.getConfig()`:
   - Creates a `console.Console` that writes to that stream with `colorMode: false`.
   - Calls `#rotateLogIfNeeded()` once and also on an interval using `setInterval`.
 
-#### Rotation logic
 
+**Rotation logic**
 - **`#rotateLogIfNeeded()`**
   - Ensures log directory exists (creates with `fs.mkdirSync` if needed).
   - Checks:
@@ -552,8 +552,8 @@ From `this.getConfig()`:
 - **`#isFileTooBig(filePath, maxSizeBytes)`**
   - Compares file size to `maxSizeBytes`.
 
-#### Handling
 
+**Handling**
 - **`handle(log)`**
   - Optionally prints debug output.
   - Uses `log.plain` (no colors).
@@ -569,8 +569,7 @@ From `this.getConfig()`:
 
 Dispatches logs to a Node.js `Worker` thread for out‑of‑process handling.
 
-#### Constructor
-
+**Constructor**
 - **`new WorkerDestination({ name='worker-destination', config={ workerOptions: {}, file: '' } } = {})`**
   - Calls `super`.
   - Sets `this.name`.
@@ -580,8 +579,8 @@ Dispatches logs to a Node.js `Worker` thread for out‑of‑process handling.
       - `online`, `connection`, `message`, `messageerror`, `error`, `close`.
     - Event handlers are currently stubs meant for extension.
 
-#### Handling
 
+**Handling**
 - **`handle(data)`**
   - Posts a JSON string (`JSON.stringify(data)`) to the worker via `this.#worker.postMessage`.
 
@@ -597,15 +596,14 @@ Used when you want to process logs asynchronously or in another process.
 
 Sends error and warning logs to Kafka, with optional encryption and fallback persistence on failure.
 
-#### Constructor
-
+**Constructor**
 - **`new KafkaDestination(options = {})`**
   - Calls `super`.
   - Reads `options.enabled` to determine whether the destination is active.
   - If enabled, calls `#createLoggerProducer()` to initialize a shared Kafka producer in `global.kafka.LoggerProducer`.
 
-#### Producer initialization
 
+**Producer initialization**
 - **`#createLoggerProducer()`** (async)
   - Ensures `global.kafka` and `global.kafka.LoggerProducer` exist.
   - Uses:
@@ -615,8 +613,8 @@ Sends error and warning logs to Kafka, with optional encryption and fallback per
   - Creates a `KafkaClient('LoggerProducer', [brokers])` and calls `setClientConfig`.
   - Stores the client on `global.kafka.LoggerProducer`.
 
-#### Handling
 
+**Handling**
 - **`handle(data)`** (async)
   - Only runs if destination was constructed with `enabled: true`.
   - Uses `data.plain` as `logMsg`.
@@ -636,9 +634,9 @@ Sends error and warning logs to Kafka, with optional encryption and fallback per
   - Uses a `loggingSendFails` service (`lsfService`) to persist the failure with `user: 'SYSTEM'`.
   - On failure, logs via `Log.error(e)` (from `../../log/Log`).
 
----
+***
 
-# `logger/index` exports
+## `logger/index` exports
 
 **File:** `logger/index.js`
 
@@ -654,7 +652,6 @@ Re-exports key logging components:
 ---
 
 # Summary
-
 | Export / Module                          | Purpose |
 |-----------------------------------------|---------|
 | **`log/Log`**                           | Simple ANSI‑colored console logging helpers, including route logger and banners. |
