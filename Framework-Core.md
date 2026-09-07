@@ -543,16 +543,18 @@ Use as base options when defining Mongoose schemas so all entities share the sam
 ***
 
 ## How to Use Features
+Features are designed to the be orchestration arm of the framework. They are NOT meant to save data do the data store as entities but rather when and how the entities are used along with any desired business logic stretching across multiple domains. 
 
-Features have all the same functionality as an Entity without any backing domain or model object. It is certainly allowed to create models not used with domains but 
+Features have all the same functionality as an Entity without any backing domain or model object. It is certainly allowed to create models not used with domains but models addressed in this page/context are to be used with Domains.
 
 ***
 
 ## How to Use Integrations
+Integrations are only an organizational folder to place functionality for integrating with services outside the application/service being developed. Any other folders are allowed and ignored so place any needed functionality outside of Entities and Features design. 
 
 ***
 
-### Summary
+## Summary
 
 | Export | Purpose |
 |--------|--------|
@@ -560,7 +562,6 @@ Features have all the same functionality as an Entity without any backing domain
 | **Controller** | Registers Route(s), wraps handlers with APIResponse/telemetry, sends JSON. |
 | **Domain** | Mongoose model wrapper: get, list, find, save, remove, insertMany, updateMany. |
 | **Route** | Config for one HTTP route (method, path, handler, before, enabled). |
-| **RouteDef** | Loads enabled route modules (base + router) from a config object. |
 | **APIError** | HTTP error with statusCode, statusMessage, userMessage, toJSON. |
 | **APIResponse** | Response object with status, data, error, message; toJSON for sending. |
 | **ResponseObj** | Static helpers to build JSON response objects or strip properties. |
