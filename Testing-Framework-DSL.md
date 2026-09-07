@@ -4,7 +4,7 @@ This document describes the **DSL (domain-specific language)** used to configure
 
 ---
 
-## testConfig object structure
+# testConfig object structure
 Configuration based testing is at the core of Unified Testing and to provide the flexibility needed, we have created a Domain Specific Language (DSL). This DSL is heavily based on Regular Expressions so if a developer is accustomed to RegExp use will seem understandable. If a developer is new to RegExp it might seem difficult. This guide aims to be helpful to both audiences. 
 
 Unified Testing is used to check input/output data types and can also validate those incoming and out going values. This is not just an IDE trick transpiling to real JS that loses all "extra" functionality. Unified Testing provides useful information on what is happening with methods in regular testing approaches but also at runtime in any environment. 
@@ -60,7 +60,7 @@ paramName[*][?] => < type [subType] [ , option=: value ] >
 
 ---
 
-## Types
+# Types
 
 Types are defined in Zoinx `TypeDefinitions` and are validated at runtime.
 
@@ -94,7 +94,7 @@ Types are defined in Zoinx `TypeDefinitions` and are validated at runtime.
 
 ---
 
-## Options inside `<>`
+# Options inside `<>`
 
 Options are written as **`optionName=:value`**. The value is either a JSON-like **array** `[...]` or **object** `{...}`. Multiple options are separated by commas.
 
@@ -184,29 +184,16 @@ role=><string, rejectedValues=:["superadmin"]>
 
 ---
 
-## Minimal and default behavior
+# Minimal and default behavior
 
 - **No `=>` or nothing after `=>`**: Parser treats the parameter as type **string**.
 - **Empty `input` or `output`**: The framework uses a single config `<=><undefined>` for that slot.
 - **Optional parameter (`?`)**: If the argument is `undefined` or `null`, the parameter is considered valid even if type would otherwise fail.
 
----
-
-## Examples (summary)
-
-| Config string | Meaning |
-|---------------|--------|
-| `'id=><string>'` | Required param `id`, type string. |
-| `'options?=><object>'` | Optional param `options`, type object. |
-| `'result=><boolean>'` | Return value must be boolean. |
-| `'value?=><string>'`, `'defaultReturn?=><boolean>'` | Two params: optional string, optional boolean. |
-| `'result=><number, expectedOut=:["${a} + ${b}"]>'` | Return type number; expected value is expression `a + b` using input params. |
-| `'req=><object<IncomingMessage> required=:[{"params": "object"}]>'` | Object param with required nested property `params` of type object. |
-| `'password*=><string>'` | Required string param; value masked in logs. |
 
 ---
 
-## Verifying a config string
+# Verifying a config string
 
 Use the TestRunner command **verifyTestConfig** (alias **vtc**) to parse and validate a single config string:
 
