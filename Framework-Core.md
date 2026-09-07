@@ -558,14 +558,14 @@ Use as base options when defining Mongoose schemas so all entities share the sam
 
 | Export | Purpose |
 |--------|--------|
-| **Service** | Business layer over a Domain; CRUD, find/count, bulk ops, telemetry. |
-| **Controller** | Registers Route(s), wraps handlers with APIResponse/telemetry, sends JSON. |
-| **Domain** | Mongoose model wrapper: get, list, find, save, remove, insertMany, updateMany. |
 | **Route** | Config for one HTTP route (method, path, handler, before, enabled). |
+| **Controller** | Registers Route(s), wraps handlers with APIResponse/telemetry, sends JSON. |
+| **Service** | Business layer over a Domain; CRUD, find/count, bulk ops, telemetry. |
+| **Domain** | Mongoose model wrapper: get, list, find, save, remove, insertMany, updateMany. |
+| **Model** | Base for field-based models (get/set, types, defaults, JSON). |
 | **APIError** | HTTP error with statusCode, statusMessage, userMessage, toJSON. |
 | **APIResponse** | Response object with status, data, error, message; toJSON for sending. |
 | **ResponseObj** | Static helpers to build JSON response objects or strip properties. |
-| **Model** | Base for field-based models (get/set, types, defaults, JSON). |
 | **AppCache** | NodeCache with getEntry/setEntry/delEntry and TTL/eviction. |
 | **SchemaOptions** | Default Mongoose timestamps and toJSON (id, no versionKey). |
 
