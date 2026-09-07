@@ -476,7 +476,7 @@ Sets **summary** by range: 1xx “Hold on”, 2xx “Here you go”, 3xx “Go a
 
 Standard response container for controller handlers. Data and errors are stored as arrays; single values are normalized to one-element arrays.
 
-### Constructor
+**Constructor**
 - **`constructor()`** – Sets `hostname` (os.hostname()), `status` 200.
 
 **Properties (public)**
