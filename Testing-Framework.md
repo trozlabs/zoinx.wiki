@@ -89,7 +89,7 @@ Any process that uses these (app, Zoinx CLI, TestRunner) gets the same testing c
 4. Validates **output** (return type and optional expected value).
 5. Can send the result to Kafka and/or log it.
 
-#### Wrapping a class
+**Wrapping a class**
 
 ```javascript
 const { TestHarness } = require('zoinx/testing');
@@ -112,7 +112,7 @@ module.exports = TestHarness(class MyService extends Service {
 - Only methods listed in `static testConfig` are instrumented.
 - The class (or its prototype) is wrapped so that when those methods run, the test logic runs as well.
 
-##### Wrapping a static function
+**Wrapping a static function**
 
 ```javascript
 const { TestHarness } = require('zoinx/testing');
@@ -127,7 +127,7 @@ module.exports = TestHarness(function add(a, b) {
 });
 ```
 
-##### Wrapping a standalone function with inline config
+**Wrapping a standalone function with inline config**
 
 For a single function, you can pass the function and (if needed) a second argument as the `testConfig` object keyed by function name. Classes usually define `static testConfig` on the class itself.
 
@@ -136,7 +136,7 @@ For a single function, you can pass the function and (if needed) a second argume
 ### Test configuration (`testConfig`)
 Each key in `testConfig` is a **method name**. The value describes **input** and **output** for that method. For a full reference of the config string DSL (syntax, types, and options).
 
-#### Structure
+**Structure**
 
 ```javascript
 static testConfig = {
@@ -150,7 +150,7 @@ static testConfig = {
 - **`input`**: Array of one string per parameter (in order). Each string uses the syntax below.
 - **`output`**: Array of config strings for the return value (often one element). Same syntax as input for type; output can also specify `expectedOut`.
 
-#### Parameter/return config syntax
+**Parameter/return config syntax**
 
 Format: **`paramName?=><type>`** or with options **`paramName?=><type, option=:value>`**.
 
@@ -183,7 +183,7 @@ Format: **`paramName?=><type>`** or with options **`paramName?=><type, option=:v
 - **`rejectedValues=:[...]`** – Disallowed values.
 - **`maskValue`** – Mask sensitive values in logs.
 
-#### Example from Application: `AppStatics.js`
+**Example from Application: `AppStatics.js`**
 
 ```javascript
 static testConfig = {
@@ -205,7 +205,7 @@ static testConfig = {
 }
 ```
 
-#### Example: expected output expression (`dvVault/statics.js`)
+**Example: expected output expression (`entity/statics.js`)**
 
 ```javascript
 static testConfig = {
@@ -395,7 +395,7 @@ You can place testConfigs anywhere they are needed within the project but you wi
 | **test** | `npm test` | Runs `node ./test` (project-specific test entry). |
 | **run-scenario-test** | `npm run run-scenario-test` | Runs scenario file `src/scenarios/AppStatics.json` with `.env.local` and DB. |
 
-#### TestRunner CLI
+**TestRunner CLI**
 
 The TestRunner is started with:
 
@@ -445,7 +445,7 @@ node ./bin/TestRunner.js 'vtc--value?=><string>'
 ### Unit Testing Scenarios
 Scenario tests call real methods with fixed inputs and assert whether the run should “pass” or “fail” (e.g. invalid input).
 
-#### Scenario JSON layout
+**Scenario JSON layout**
 
 - **File location**: Typically under `src/scenarios/` (e.g. `AppStatics.json`) or under an entity/feature (e.g. `src/entities/picklists/scenarios/controller.json`).
 - **Structure**: Method names as top-level keys; under each method, named scenarios with `inputValues` and `shouldFail`.
@@ -470,11 +470,11 @@ Scenario tests call real methods with fixed inputs and assert whether the run sh
   - `false`: test passes if the method runs and the framework’s validation passes.  
   - `true`: test passes if the method fails or validation fails (you’re asserting “this should fail”).
 
-#### Resolving `$ref` in scenarios
+**Resolving `$ref` in scenarios**
 
 If an element of `inputValues` is an object with a `$ref` property, ScenarioTesting can resolve it to data from another file (path relative to the scenario file). Used for shared fixtures.
 
-#### How scenario execution works
+**How scenario execution works**
 
 1. **TestRunner** parses the path(s) you pass to `rssf` (e.g. `/src/scenarios/AppStatics.json`).
 2. **ScenarioTesting** loads the JSON, finds the corresponding class file (by convention: same directory tree, replace `scenarios/FileName.json` with the class file `FileName.js`), and `require`s it.
@@ -486,7 +486,7 @@ If an element of `inputValues` is an object with a `$ref` property, ScenarioTest
 
 So scenario tests **rely on TestHarness** being active and the class/function being wrapped; they don’t replace `testConfig`, they feed it with concrete inputs.
 
-#### Example: `src/scenarios/AppStatics.json`
+**Example: `src/scenarios/AppStatics.json`**
 
 ```json
 {
