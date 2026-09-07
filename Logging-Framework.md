@@ -20,15 +20,14 @@ The main entry points are:
 
 ---
 
-## 1. `log/Log` (simple console logger)
+## `log/Log` (simple console logger)
 
 **File:** `log/Log.js`  
 **Export:** `module.exports` object
 
 A small helper module around `console` with ANSI color support and a few convenience methods. Intended for quick, ad‑hoc logging and debugging.
 
-### Colors and constants
-
+**Colors and constants**
 - **`RESET`**, **`BRIGHT`**, **`DIM`**, **`UNDERLINE`**, **`BLINK`**, **`REVERSE`**, **`HIDDEN`**, **`BOLD`**
 - **`FG`** – Foreground colors `{ BLACK, RED, GREEN, YELLOW, BLUE, MAGENTA, CYAN, WHITE }`
 - **`BG`** – Background colors with the same keys as `FG`
@@ -38,8 +37,7 @@ A small helper module around `console` with ANSI color support and a few conveni
 
 These are raw escape codes and can be used directly if needed.
 
-### Methods
-
+**Methods**
 - **`style(...colors)`**  
   Returns a function that prefixes output with the combined ANSI `colors` and resets at the end. Internally calls `this.log`.
 
@@ -65,9 +63,9 @@ These are raw escape codes and can be used directly if needed.
   - Computes a border line the length of the message + 2.
   - Outputs the border, message line, and border again in bold, then resets color.
 
----
+***
 
-## 2. `logger/Color` and `logger/Colors` (level colors)
+# `logger/Color` and `logger/Colors` (level colors)
 
 **File:** `logger/Color.js`  
 **Exports:**
@@ -76,12 +74,11 @@ These are raw escape codes and can be used directly if needed.
 
 Provides centralized ANSI color settings and a proxy that maps log levels to colors.
 
-### `Colors`
-
+**`Colors`**
 - **`RESET`**, **`BRIGHT`**, **`DIM`**, **`UNDERLINE`**, **`BLINK`**, **`REVERSE`**, **`HIDDEN`**, **`BOLD`**
 - **`FG`** / **`BG`** – Foreground/background color maps with standard 8‑color palette.
 
-### `Color` (Proxy)
+**`Color` (Proxy)**
 
 - Base structure includes:
   - Global color constants (`RESET`, `BRIGHT`, `DIM`, etc.).
@@ -99,16 +96,15 @@ Provides centralized ANSI color settings and a proxy that maps log levels to col
 
 Used heavily by `logger/Log` to colorize the level portion of a log line.
 
----
+***
 
-## 3. `logger/util` (logging utilities)
+# `logger/util` (logging utilities)
 
 **File:** `logger/util.js`
 
 Utility functions used across the logging system for system info, config management, and diagnostics.
 
-### System info and formatting
-
+**System info and formatting**
 - **`getIPv4Interfaces()`** – Returns an array of non‑loopback IPv4 addresses (skips `127.0.0.1` and APIPA `169.254.*`).
 - **`formatBytes(bytes, decimals=2)`** – Human‑readable byte formatting (`1024` → `"1 KiB"`).
 - **`getSystemInfo()`** – Returns:
@@ -124,8 +120,7 @@ Utility functions used across the logging system for system info, config managem
   }
   ```
 
-### Config and object helpers
-
+**Config and object helpers**
 - **`debuglog(name)`**  
   Returns a function `(isEnabled) => (...args) => { if (isEnabled) console.debug(name, ...args); }`.
 
@@ -147,8 +142,7 @@ Utility functions used across the logging system for system info, config managem
 - **`diffObjects(a, b)`**  
   Returns an object mapping `dot.paths` to `{ a, b }` where values differ or exist in `b` but not `a`.
 
-### Config file watching
-
+**Config file watching**
 - **`watchConfigFile(filepath, target)`**  
   - Initially loads JSON from `filepath`, merging into `target` via `deepMerge`.
   - Logs success or errors to console.
@@ -159,9 +153,9 @@ Utility functions used across the logging system for system info, config managem
 - **`readConfigFile(filepath)`** – Reads and parses JSON from file.
 - **`updateConfigFile(filepath, config={})`** – If file contents differ from `config`, writes the pretty‑printed JSON to disk.
 
----
+***
 
-## 4. `logger/WatchedFile` (observable file)
+# `logger/WatchedFile` (observable file)
 
 **File:** `logger/WatchedFile.js`  
 **Base:** `EventEmitter`  
@@ -169,8 +163,7 @@ Utility functions used across the logging system for system info, config managem
 
 Wraps a single file and emits events when it changes. Also adds convenience read/write APIs.
 
-### Constructor
-
+**Constructor**
 - **`new WatchedFile({ name, filepath, initFileContent='' })`**
   - `name`: friendly identifier.
   - `filepath`: full path to file.
@@ -180,24 +173,22 @@ Wraps a single file and emits events when it changes. Also adds convenience read
     - Calls `fs.watch(filepath, ...)`:
       - On `'change'`, reads the file and emits `change` with `{ filename, data }`.
 
-### Methods
-
+**Methods**
 - **`read()`** – Returns file contents as UTF‑8 string.
 - **`write(data='')`** – Writes `data` to `filepath` using UTF‑8.
 
 Typically used by `Logger` when a `configFile` is configured, to keep logger config in sync with an on‑disk JSON file.
 
----
+***
 
-## 5. `logger/StreamCollector` (intercepting streams)
+# `logger/StreamCollector` (intercepting streams)
 
 **File:** `logger/StreamCollector.js`  
 **Export:** `module.exports = function StreamCollector(...)`
 
 Wraps a writable stream (e.g. `process.stdout`) so that every write can be observed and processed, while still passing through to the original stream.
 
-### Constructor
-
+**Constructor**
 - **`new StreamCollector({ name, ws, onWrite=(data)=>{} })`**
   - `name`: identifier for the stream.
   - `ws`: writable stream to wrap (`stdout`, `stderr`, or any stream with `write`).
@@ -208,31 +199,28 @@ Wraps a writable stream (e.g. `process.stdout`) so that every write can be obser
 
 If `StreamCollector` is called without `new`, it throws an error.
 
-### Methods
-
+**Methods**
 - **`enable()`** – Replaces `ws.write` with the internal override.
 - **`disable()`** – Restores original `ws.write`.
 
 The override:
-
 - Converts `chunk` to string.
 - Computes `plain` by stripping ANSI escape sequences.
 - Calls the original `write`.
 - Temporarily disables override while invoking `onWrite` to avoid recursion, then re‑enables.
 
----
+***
 
-## 6. `logger/Log` (log entry model)
+# `logger/Log` (log entry model)
 
 **File:** `logger/Log.js`  
 **Export:** `module.exports = Log`
 
 Represents a single log entry with metadata (system info, logger info, timestamp), plus multiple representations (ANSI line, plain line, JSON).
 
-### Fields
+**Fields**
 
 Public properties:
-
 - **`id`** – `crypto.randomUUID()`.
 - **`app`** – unused field (logger’s app name is taken from `logger.app`).
 - **`logger`** – logger instance or `{ name: '', app: '' }`.
@@ -244,8 +232,7 @@ Public properties:
 - **`message`** – log message string.
 - **`args`** – array of additional arguments.
 
-### Derived getters
-
+**Derived getters**
 - **`get line()`** – Returns colored, human‑friendly line:
   - `"[timestamp] hostname address [app > logger > LEVEL] message"` with:
     - Dim color around timestamp/host.
@@ -254,8 +241,7 @@ Public properties:
 
 - **`get plain()`** – Same as `line` but without ANSI colors.
 
-### Constructor
-
+**Constructor**
 - **`new Log(options={})`**
   - Recognized properties:
     - `logger`, `method`, `level`, `config`, `message`, `args`, optional `toString`.
@@ -267,23 +253,21 @@ Public properties:
     - `args` – empty array.
   - If `options.toString` is provided, `this.toString` is overridden and bound.
 
-### Methods
-
+**Methods**
 - **`toJSON()`** – Returns a serialized version of all properties (using `ObjectUtil.serialize`) including `line` and `plain`.
 - **`toString(color=true)`** – Returns `this.line` when `color` is true, `this.plain` otherwise.
 - **`toStringTag()`** – Returns `'[object Log]'`.
 
----
+***
 
-## 7. `logger/Logger` (structured logger)
+# `logger/Logger` (structured logger)
 
 **File:** `logger/Logger.js`  
 **Export:** `module.exports = Logger`
 
 Main logging class. Manages configuration, levels, filters, transformers, and destinations. Produces `Log` objects and dispatches them.
 
-### Static properties
-
+**Static properties**
 - **`destinations`** – Map of destination classes:
   - `{ ConsoleDestination, WorkerDestination, FileDestination, KafkaDestination, Destination }`
 
@@ -322,22 +306,20 @@ Main logging class. Manages configuration, levels, filters, transformers, and de
   ```
 
 Internal statics:
-
 - `#file` – optional `WatchedFile` used when `configFile` is set.
 - `#options` – singleton default options and global config.
 - `#instances` – `Map` of logger instances keyed by `name`.
 
-### Static initialization block
+
+**Static initialization block**
 
 When the class is first loaded:
-
 - `#instances` initialized as an empty `Map`.
 - `#options` set to `defaultOptions`.
 - `#options.config` wrapped in `ObservableObject`:
   - Listens to `'config.loggers` changes and, if `#file` exists, writes updated config back to the `configFile`.
 
-### Static methods
-
+**Static methods**
 - **`defaults(options = Logger.defaultOptions)`**
   - Merges `options.filters`, `options.transformers`, `options.destinations` into `#options` using `mergeArrayObjectsByKey`.
   - `Object.assign` to overlay `defaultOptions` and `options` into `#options`.
@@ -364,8 +346,8 @@ When the class is first loaded:
 - **`create(options={})`**
   - `return new this(options);` – convenience for instantiation.
 
-### Constructor and instance configuration
 
+**Constructor and instance configuration**
 - **`constructor({ id, app, name, config={}, filters=[], transformers=[], destinations=[] } = {})`**
   - Uses `#self` to refer to the `Logger` constructor.
   - Sets:
@@ -379,8 +361,8 @@ When the class is first loaded:
     - `#destinations` – instance destinations.
   - Calls `self.add(this)` to register with the static instances map.
 
-### Instance fields and getters
 
+**Instance fields and getters**
 - Public: `id`, `app`, `name`.
 - Private:
   - `#self`;
@@ -393,8 +375,8 @@ When the class is first loaded:
 
 - **`getConfig()`**, **`getFilters()`**, **`getTransformers()`**, **`getDestinations()`** – Accessors for instance configuration.
 
-### Core logging pipeline
 
+**Core logging pipeline**
 - **`#log(method, message, ...args)`**
   1. Normalizes multi‑line indentation via `StringUtil.normalizeMultiLineIndent`.
   2. Computes:
@@ -420,8 +402,8 @@ When the class is first loaded:
 
 The built‑in destinations then handle how the `Log` is persisted or transmitted.
 
-### Public logging methods
 
+**Public logging methods**
 - **`log(message, ...args)`**
 - **`info(message, ...args)`**
 - **`debug(message, ...args)`**
@@ -438,8 +420,8 @@ All delegate to `#log`.
   - If first arg is `Error`, uses its `.message` and keeps the error in `args`.
   - Calls `#log('error', message || arg0 || 'No Error Message', args)`.
 
-### Console passthrough (stdout only)
 
+**Console passthrough (stdout only)**
 These methods call the global `console` directly; they do not go through the structured logging pipeline:
 
 - **`time(label)`**, **`timeEnd(label)`**
@@ -447,8 +429,8 @@ These methods call the global `console` directly; they do not go through the str
 - **`table(...args)`**
 - **`group(...args)`**, **`groupCollapsed(...args)`**, **`groupEnd(...args)`**
 
-### Additional helpers
 
+**Additional helpers**
 - **`banner(message='', border='-')`**
   - Prints a simple, plain‑text banner with a line of `border` above and below `message`.
   - Width is `message.length + 2`.
@@ -461,21 +443,20 @@ These methods call the global `console` directly; they do not go through the str
     - Logs method, URL, params, query, and body.
     - Calls `next()`.
 
----
+***
 
-## 8. Destinations (Console, File, Worker, Kafka)
+# Destinations (Console, File, Worker, Kafka)
 
 Zoinx’s logger routes `Log` objects to one or more **Destinations**. Each destination implements a common interface and can have its own filters, transformers, and configuration.
 
-### 8.1 Destination (base)
-
+## 8.1 Destination (base)
 **File:** `logger/destination/Destination.js`  
 **Export:** `module.exports = class Destination`
 
 Base class for all destinations.
 
-#### Constructor
 
+**Constructor**
 - **`new Destination({ id, name, type, enabled, debug, config={}, transformers=[], filters=[] } = {})`**
   - Sets:
     - `id` – or `randomUUID()`.
@@ -487,14 +468,14 @@ Base class for all destinations.
     - `#filters` – array of functions `filter(log)`.
     - `#transformers` – array of functions `transform(log)`.
 
-#### Configuration methods
 
+**Configuration methods**
 - **`getConfig()`**, **`setConfig(config={})`** – Get/merge config.
 - **`getFilters()`**, **`addFilter(fn)`**
 - **`getTransformers()`**, **`addTransformer(fn)`**
 
-#### Execution
 
+**Execution**
 - **`run(log)`**
   - Ensures `this.handle` is a function; throws if not.
   - Runs filters:
@@ -505,9 +486,8 @@ Base class for all destinations.
 
 Subclasses must implement `handle(log)`.
 
----
 
-### 8.2 ConsoleDestination
+## 8.2 ConsoleDestination
 
 **File:** `logger/destination/ConsoleDestination.js`  
 **Base:** `Destination`  
@@ -515,14 +495,14 @@ Subclasses must implement `handle(log)`.
 
 Writes logs to process stdout/stderr as colored lines.
 
-#### Constructor
 
+**Constructor**
 - **`new ConsoleDestination(options={})`**
   - Calls `super`.
   - Creates an internal `console.Console` instance wired to `process.stdout` and `process.stderr` with `colorMode: 'auto'`.
 
-#### Handling
 
+**Handling**
 - **`handle(log)`**
   - If `this.debug`, prints a debug line.
   - Looks up `const method = this.#console[log.method]`:
