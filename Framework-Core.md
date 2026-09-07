@@ -413,6 +413,96 @@ Domain wraps a single Mongoose model and implements get/list/find/save/remove an
 **Telemetry**
 - **`telemetryEvent`** (getter) – Last set telemetry event for the current operation.
 
+***
+
+### Model
+
+**File:** `Model.js`
+
+Base class for field-based models (e.g. forms or DTOs). Uses a **`fields`** array (expected to be defined by subclasses) and provides get/set, type coercion, defaults, and JSON output.
+
+**Constructor / init**
+- **`constructor()`** – No-arg.
+- **`init(jsonInputObj)`** – If `jsonInputObj` is provided, calls `setFieldsFromObject`; else sets `id` to `randomUUID()` for the field named `'id'`. Then updates internal field names.
+
+**Field access**
+- **`get(fieldName)`** – Returns value; applies default from field config if value empty/undefined.
+- **`set(fieldName, value)`** – Sets value with type coercion and default handling.
+- **`getValueDataTyped(type, value)`** – Coerces by type: int, float, array, object, date, boolean.
+- **`getFieldDefaultValue(field, value)`** – Returns `field.defaultValue` (or result of default function) when value is null/undefined/NaN.
+
+**Output and metadata**
+- **`getData()`**, **`toJsonObj()`**, **`get json`** – All return the internal JSON representation of fields.
+- **`getFields(includeEmpty)`** – Returns all fields or only non-empty (by value).
+- **`getFieldNames()`** – Array of field names.
+- **`getModelType()`** – `this.constructor.name`.
+
+**Property**
+- **`fields`** – Array (or list) of field definitions (name, type, value, defaultValue, etc.). Subclasses populate this.
+
+
+***
+
+### APIError
+
+**File:** `APIError.js`  
+**Base:** `Error`
+
+Standard HTTP error for APIs. Uses Zoinx **HTTPStatus** enum for status codes and messages.
+
+**Constructor**
+- **`constructor(statusCode, userMessage, errorMessage)`**  
+  - `statusCode`: HTTP status code (e.g. 400, 404, 501).  
+  - `userMessage`: message for the client.  
+  - `errorMessage`: optional; defaults to `userMessage` (used for `super()`).
+
+Sets **summary** by range: 1xx “Hold on”, 2xx “Here you go”, 3xx “Go away”, 4xx “You messed up”, 5xx “Server messed up”.
+
+**Properties**
+- **statusCode**, **statusMessage**, **userMessage**, **summary**
+
+**Method**
+- **`toJSON()`** – Returns `{ statusCode, statusMessage, userMessage }`.
+
+***
+
+### APIResponse
+
+**File:** `APIResponse.js`
+
+Standard response container for controller handlers. Data and errors are stored as arrays; single values are normalized to one-element arrays.
+
+### Constructor
+- **`constructor()`** – Sets `hostname` (os.hostname()), `status` 200.
+
+**Properties (public)**
+- **hostname**, **statusCode**, **statusMessage**, **dataCount**, **errorCount**, **messageCount**, **srvInstance**
+
+**Setters / getters**
+- **`status`** – Setter sets `statusCode` and `statusMessage` (from **HTTPStatus**). Getter returns `{ statusCode, statusMessage }`.
+- **`data`** – Setter appends to internal data array and sets `dataCount`. Getter returns the array.
+- **`error`** – Setter appends to internal error array and sets `errorCount`. Getter returns first error’s `message` (or '').
+- **`message`** – Setter appends to internal message array. Getter returns internal data (note: possible bug vs. “message” semantics).
+
+**Methods**
+- **`clear(prop)`** – Clears private property by name (e.g. `'data'`).
+- **`toString()`** / **`toJSON()`** – Serialize to object with hostname, statusCode, statusMessage, errors, dataCount, data. Controller uses `toJSON()` for `res.send()`.
+
+***
+
+### ResponseObj
+
+**File:** `ResponseObj.js`
+
+Static helpers for building JSON response objects (alternative to **APIResponse** when you want a plain object).
+
+**Static methods**
+| Method | Purpose |
+|--------|--------|
+| **`getJson(data, statusMsg, statusCode, serverInstance, errors)`** | Builds `{ statusCode, statusMsg, dataCount, data, svrInstance }`; adds `errorCount` and `errors` if provided. Normalizes data/errors to arrays. |
+| **`getJsonMsgOnly(statusMsg, statusCode, errors)`** | Same shape with `dataCount: 0`, `data: []`. |
+| **`getJsonExMsg(exception, statusCode)`** | Response object with status and message from exception (message or string). |
+| **`omitProperties(objectList, subDoc, removeProps)`** | Returns list or single object with specified keys omitted; optional `subDoc` to take one sub-document. |
 
 
 ***
