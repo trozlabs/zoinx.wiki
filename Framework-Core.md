@@ -58,27 +58,6 @@ When using the Zoinx CLI, this line will create all 6 entity files with the supp
 ### API Routes
 All entity controllers come with 5 routes defined covering the 4 CRUD operations plus a `find` operation. Find supports filtering, sorting, paging, offsets and specified properties to return if provided. Find will supply all properties of the entity if no `select` query param is supplied. 
 
-**File:** `Route.js`
-
-Plain configuration object for a single HTTP route.
-
-**Properties (defaults)**
-
-| Property | Default | Purpose |
-|----------|--------|--------|
-| **method** | `'get'` | HTTP method (e.g. get, post, put, delete). |
-| **path** | `'/'` | Path (e.g. `'/:id'`). |
-| **before** | `[]` | Middleware(s) run before the handler. |
-| **after** | `[]` | Reserved. |
-| **enabled** | `true` | Whether the route is active. |
-
-### Constructor
-
-- **`constructor(config)`** – Overrides only the properties present in `config`; others keep class defaults.
-
-At registration time, Controller adds: **`router`** (returned by `router[method](...)`), **`controller`**, and **`handler`** (the wrapped handler).
-
-
 Within `index.js`, routes are defined and shouldn't be changed unless multiple routes are desired. The route shown below is the default manner they are defined and all other files, service, domain, etc., will need to be in the same folder as the `index.js` & `route.js`.
 ```js
 let routes = {
@@ -111,6 +90,23 @@ This means a subsequent entity structure will need to reside within a `subRoute`
 Controllers are used to define individual routes enabling CRUD operations and any other needed endpoints specific to the entity. Controllers should have no business logic other than validating input before using the coupled service. While it is possible to place business logic within the Controller, services are made for reused across the application where controllers are not.
 > [!note]
 There is more flexibility with **Features** which will be covered later in this doc. 
+
+Plain configuration object for a single HTTP route.
+
+### Properties (defaults)
+
+| Property | Default | Purpose |
+|----------|--------|--------|
+| **method** | `'get'` | HTTP method (e.g. get, post, put, delete). |
+| **path** | `'/'` | Path (e.g. `'/:id'`). |
+| **handler** | `null` | Function or string name of Controller method. |
+| **before** | `[]` | Middleware(s) run before the handler. |
+| **after** | `[]` | Reserved. |
+| **enabled** | `true` | Whether the route is active. |
+
+### Constructor
+
+- **`constructor(config)`** – Overrides only the properties present in `config`; others keep class defaults.
 
 ```js
 route = '/newEntity';
