@@ -93,7 +93,7 @@ There is more flexibility with **Features** which will be covered later in this 
 
 Plain configuration object for a single HTTP route.
 
-### Properties (defaults)
+**Properties (defaults)**
 
 | Property | Default | Purpose |
 |----------|--------|--------|
