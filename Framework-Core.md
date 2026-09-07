@@ -98,7 +98,7 @@ Plain configuration object for a single HTTP route.
 | Property | Default | Purpose |
 |----------|--------|--------|
 | **method** | `'get'` | HTTP method (e.g. get, post, put, delete). |
-| **path** | `'/'` | Path (e.g. `'/:id'`). |
+| **path** | `'/'` | API Path (e.g. `'/:id'`). |
 | **handler** | `null` | Function or string name of Controller method. |
 | **before** | `[]` | Middleware(s) run before the handler. |
 | **after** | `[]` | Reserved. |
