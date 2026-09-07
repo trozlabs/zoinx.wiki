@@ -1,4 +1,4 @@
-## Environments & AppConfig
+# Overview
 Zoinx has a built-in application configuration. AppConfig.js is used to set up specific needs for any application. It by default uses the .env file to set up environment variables.
 
 The app.js, AppConfig.js, .env, .env.local files are created for the developer when using the npx installation option.
@@ -16,7 +16,8 @@ AppConfig.initConfig(
 ```
 
 <a name="envs-default"></a>
-### Default env
+
+# Default env
 .env is the default environment variable file. These values are primarily used to ensure a working application in the Docker containers.<br/>
 .env is also used by default by the CLIs provided with Zoinx.<br/>
 The two CLI options using the .env file:
@@ -26,7 +27,8 @@ npm run zoinxcli-usedb
 ```
 
 <a name="envs-local"></a>
-### Local env
+
+# Local env
 .env.local is very similar but is used to allow the NodeJS application to be run outside the Docker container. It is usually faster and more efficient to run the application within IntelliJ or VSCode or the IDE of choice and the references to the Mongo and Kafka containers are different.<br/>
 .env.local is also used by the CLIs provided with Zoinx but must be called by separate switches.<br/>
 The two CLI options using the .env.local file:
