@@ -54,7 +54,7 @@ When using the Zoinx CLI, this line will create all 6 entity files with the supp
 
 ***
 
-### API Routes
+## API Routes
 All entity controllers come with 5 routes defined covering the 4 CRUD operations plus a `find` operation. Find supports filtering, sorting, paging, offsets and specified properties to return if provided. Find will supply all properties of the entity if no `select` query param is supplied. 
 
 Within `index.js`, routes are defined and shouldn't be changed unless multiple routes are desired. The route shown below is the default manner they are defined and all other files, service, domain, etc., will need to be in the same folder as the `index.js` & `route.js`.
@@ -87,7 +87,7 @@ This means a subsequent entity structure will need to reside within a `subRoute`
 
 ***
 
-### Controllers
+## Controllers
 Controllers are used to define individual routes enabling CRUD operations and any other needed endpoints specific to the entity. Controllers should have no business logic other than validating input before using the coupled service. While it is possible to place business logic within the Controller, services are made for reused across the application where controllers are not.
 > [!note]
 There is more flexibility with **Features** which will be covered later in this doc. 
@@ -131,7 +131,7 @@ It is possible to add any route needed and when the application starts, it will 
 
 ***
 
-### Services
+## Services
 Services are where all business logic should be placed. These services can be used throughout the application and while this portion is specific to entities that have API routes consuming them, APIs are just one possible use of a service. They can be used with the CLI interface or within features or integrations or in any other interface created. 
 
 Services when used in conjunction with a domain, provide many pieces of functionality to interact with collections within Mongo. These methods/functions are included with a service when extended from the Service framework class. 
@@ -381,7 +381,7 @@ Features and Integrations do NOT have a domain and therefore don't extend from t
 > ```
 
 ***
-### Domain
+## Domain
 Domains are the core of how the data store, Mongo, is used and defined. The generated domain file has created and updated timestamps, 2 properties for created by and updated by and `_id` is included by default. All other properties/fields, indices, aggregates, etc. will need to be defined by the developer
 
 **File:** `Domain.js`
@@ -416,7 +416,7 @@ Domain wraps a single Mongoose model and implements get/list/find/save/remove an
 
 ***
 
-### Model
+## Model
 
 **File:** `Model.js`
 
@@ -451,7 +451,7 @@ Features have all the same functionality as an Entity without any backing domain
 
 ***
 
-## How to Use Integrations
+# How to Use Integrations
 Integrations are only an organizational folder to place functionality for integrating with services outside the application/service being developed. Any other folders are allowed and ignored so place any needed functionality separate from Entities and Features. 
 
 
@@ -459,7 +459,7 @@ Integrations are only an organizational folder to place functionality for integr
 
 # Available with all 3 core concepts
 
-#### APIError
+### APIError
 
 **File:** `APIError.js`  
 **Base:** `Error`
@@ -482,7 +482,7 @@ Sets **summary** by range: 1xx “Hold on”, 2xx “Here you go”, 3xx “Go a
 
 ***
 
-#### APIResponse
+### APIResponse
 
 **File:** `APIResponse.js`
 
@@ -506,7 +506,7 @@ Standard response container for controller handlers. Data and errors are stored 
 
 ***
 
-#### ResponseObj
+### ResponseObj
 
 **File:** `ResponseObj.js`
 
@@ -522,7 +522,7 @@ Static helpers for building JSON response objects (alternative to **APIResponse*
 
 ***
 
-#### AppCache
+### AppCache
 
 **File:** `AppCache.js`  
 **Base:** `NodeCache` (node-cache)
@@ -539,7 +539,7 @@ In-memory cache with TTL. Extends **NodeCache** and keeps an internal time map f
 
 ***
 
-#### SchemaOptions
+### SchemaOptions
 
 **File:** `SchemaOptions.js`  
 **Export:** Class named `SchemaOptionsDefault` (exported as `SchemaOptions` from core index)
