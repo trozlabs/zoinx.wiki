@@ -1,3 +1,4 @@
+# Overview
 To generate code templates, the ZoinxCLI can be run by using the node script:
 
 ```bash
@@ -29,7 +30,8 @@ commands can be run.
 > `--entity` and `--feature` work in nearly identical manners. Feature differences will be noted i.e. Features NOT having a domain class.</br></br>
 
 <a name="code-gen-ex"></a>
-## Code Generating Examples
+
+# Code Generating Examples
 ```js
 create --entity={"name": "newEntity", "className": "NewEntity", "schemaName": "test.newEntity"}
 ```
