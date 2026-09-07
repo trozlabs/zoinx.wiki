@@ -1,4 +1,4 @@
-## Overview
+# Overview
 
 The Zoinx core provides:
 
@@ -34,7 +34,7 @@ These don't have any template generators as they are completely custom to what i
 
 ![Entities Features Integrations](https://github.com/trozlabs/zoinx/blob/main/images/Entity-Feature-Integration.png)
 
-## How to Use Entities
+# How to Use Entities
 When creating a new entity, the framework will automatically create the files to enable API endpoints via controller, entity base routes (covered in more detail later), entity service, entity domain and entity statics used with the specified entity.
 
 ```js
@@ -444,7 +444,7 @@ Base class for field-based models (e.g. forms or DTOs). Uses a **`fields`** arra
 
 ***
 
-## How to Use Features
+# How to Use Features
 Features are designed to the be orchestration arm of the framework. They are NOT meant to save data to the data store as Entities do but rather when and how the entities are used along with any desired business logic stretching across multiple domains. Organizing persistence functionality allows Entity service reuse across the application/service in development.
 
 Features have all the same functionality as an Entity without any backing domain or model object. It is certainly allowed to create models not used with domains but models addressed in this page/context are to be used with Domains.
@@ -457,7 +457,7 @@ Integrations are only an organizational folder to place functionality for integr
 
 ***
 
-## Available with all 3 core concepts
+# Available with all 3 core concepts
 
 #### APIError
 
@@ -554,7 +554,7 @@ Use as base options when defining Mongoose schemas so all entities share the sam
 
 ***
 
-## Summary
+# Summary
 
 | Export | Purpose |
 |--------|--------|
