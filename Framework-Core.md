@@ -104,8 +104,7 @@ Plain configuration object for a single HTTP route.
 | **after** | `[]` | Reserved. |
 | **enabled** | `true` | Whether the route is active. |
 
-### Constructor
-
+**Constructor**
 - **`constructor(config)`** – Overrides only the properties present in `config`; others keep class defaults.
 
 ```js
@@ -129,6 +128,7 @@ It is possible to add any route needed and when the application starts, it will 
 > [!important]  
 > There is currently an issue with GET methods. The workaround is to put any new GET methods before the GET method with `/:id?` that is defined by default.
 
+***
 
 ### Services
 Services are where all business logic should be placed. These services can be used throughout the application and while this portion is specific to entities that have API routes consuming them, APIs are just one possible use of a service. They can be used with the CLI interface or within features or integrations or in any other interface created. 
@@ -184,7 +184,6 @@ Features and Integrations do NOT have a domain and therefore don't extend from t
 > ```
 
 
-***
 > **Function** $\textsf{\color{#ffda33}{save()}}$<br/>
 > Saves the passed in JSON document to Mongo. If the ID is empty the document is created, if the ID is supplied the document is updated. If and ID is supplied and that doc can not be found, it will return undefined.
 
