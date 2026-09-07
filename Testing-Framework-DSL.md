@@ -4,7 +4,7 @@ This document describes the **DSL (domain-specific language)** used to configure
 
 ---
 
-## 1. testConfig object structure
+## testConfig object structure
 
 `testConfig` is a plain object keyed by **method name**. Each value describes the **input** parameters and **output** (return value) for that method.
 
@@ -24,7 +24,7 @@ Only methods listed in `testConfig` are instrumented by TestHarness.
 
 ---
 
-## 2. Config string format (grammar)
+## Config string format (grammar)
 
 Each entry in `input` or `output` is a **config string** with this structure:
 
@@ -51,12 +51,11 @@ paramName[*][?] => < type [subType] [ , option=: value ] >
 
 ---
 
-## 3. Types
+## Types
 
 Types are defined in Zoinx `TypeDefinitions` and are validated at runtime.
 
-### Primitives
-
+**Primitives**
 | Type | Description |
 |------|-------------|
 | `string` | String |
@@ -67,8 +66,8 @@ Types are defined in Zoinx `TypeDefinitions` and are validated at runtime.
 | `undefined` | undefined |
 | `null` | null |
 
-### Object / built-in types
 
+**Object / built-in types**
 | Type | Description |
 |------|-------------|
 | `object` | Plain object; optional **subType** in angle brackets, e.g. `object<IncomingMessage>`. |
@@ -77,8 +76,8 @@ Types are defined in Zoinx `TypeDefinitions` and are validated at runtime.
 | `date` | Date |
 | `event` | Event |
 
-### Other (option modifiers)
 
+**Other (option modifiers)**
 | Type | Description |
 |------|-------------|
 | `regexp` | Used when `acceptedValues` or `rejectedValues` is given as a regex (e.g. `/pattern/gi`). |
@@ -86,12 +85,12 @@ Types are defined in Zoinx `TypeDefinitions` and are validated at runtime.
 
 ---
 
-## 4. Options inside `<>`
+## Options inside `<>`
 
 Options are written as **`optionName=:value`**. The value is either a JSON-like **array** `[...]` or **object** `{...}`. Multiple options are separated by commas.
 
-### 4.1 `expectedOut=:[ ... ]` (output only)
 
+**`expectedOut=:[ ... ]` (output only)**
 Defines the expected return value. Used for validation and for generating test records.
 
 - **Value**: Array with one string element. The string can contain **placeholders** that reference input parameter names: **`${paramName}`**.
