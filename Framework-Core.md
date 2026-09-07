@@ -1,4 +1,3 @@
-
 ## Overview
 
 The Zoinx core provides:
@@ -545,5 +544,29 @@ Use as base options when defining Mongoose schemas so all entities share the sam
 
 ## How to Use Features
 
+Features have all the same functionality as an Entity without any backing domain or model object. It is certainly allowed to create models not used with domains but 
+
+***
 
 ## How to Use Integrations
+
+***
+
+### Summary
+
+| Export | Purpose |
+|--------|--------|
+| **Service** | Business layer over a Domain; CRUD, find/count, bulk ops, telemetry. |
+| **Controller** | Registers Route(s), wraps handlers with APIResponse/telemetry, sends JSON. |
+| **Domain** | Mongoose model wrapper: get, list, find, save, remove, insertMany, updateMany. |
+| **Route** | Config for one HTTP route (method, path, handler, before, enabled). |
+| **RouteDef** | Loads enabled route modules (base + router) from a config object. |
+| **APIError** | HTTP error with statusCode, statusMessage, userMessage, toJSON. |
+| **APIResponse** | Response object with status, data, error, message; toJSON for sending. |
+| **ResponseObj** | Static helpers to build JSON response objects or strip properties. |
+| **Model** | Base for field-based models (get/set, types, defaults, JSON). |
+| **AppCache** | NodeCache with getEntry/setEntry/delEntry and TTL/eviction. |
+| **SchemaOptions** | Default Mongoose timestamps and toJSON (id, no versionKey). |
+
+For testing of Zoinx-wrapped code, see Testing Framework.
+
