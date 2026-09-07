@@ -209,7 +209,34 @@ This helps debug syntax and type errors without running full tests.
 
 ---
 
-## References
+## Examples
+This example shows for param _`name`_ it should be of type _`string`_ but it also has an array of accepted values. If the name coming in does not match, exactly, any of those options (OR), the test will fail.
+![Test Config - String Array Input](https://github.com/trozlabs/zoinx/blob/main/images/stringArrayInput.png)
+***
 
-- [Zoinx-Testing.md](./Zoinx-Testing.md) – TestHarness, scenario tests, TestRunner, `initTesting()`.
-- Zoinx source: `node_modules/zoinx/src/testing/ParseFunctionConfig.js` (parser), `TypeDefinitions.js` (types), `Test.js` (validation and masking).
+This example shows for param _`name`_ it should be of type _`string`_ but it also has an array of rejected values. If the name coming in matches, exactly, any of those options (OR), the test will not fail.
+![Test Config - String Array Input Rejected](https://github.com/trozlabs/zoinx/blob/main/images/stringArrayInputRejected.png)
+***
+
+This example shows for param _`name`_ it should be of type _`number`_ but it also has an array of accepted values. If the name coming in does not match, exactly, any of those options (OR), the test will fail.
+![Test Config - Number Array Input](https://github.com/trozlabs/zoinx/blob/main/images/numberArrayInput.png)
+***
+
+This example shows for param _`projName`_ it should be of type _`string`_ and has a regular expression defined. The name can only be a lowercase alphanumeric followed by 1-127 characters that can be lowercase alphanumeric or a hypen or underscope, anything else will fail.
+![Test Config - Regular Expression Input](https://github.com/trozlabs/zoinx/blob/main/images/stringREinput.png)
+***
+
+This example shows for param _`req`_ it should be an object of type _`IncomingMessage`_ but it also specified object properties. If the IncomingMessage object contains a property _`client.server`_ which is an object AND _`params`_ which is an object, the test will pass. All other inputs will fail.
+![Test Config - Object Properties Input AND](https://github.com/trozlabs/zoinx/blob/main/images/objectInputAnd.png)
+***
+
+This example shows for param _`req`_ it should be an object of type _`IncomingMessage`_ but it also specified object properties. If the IncomingMessage object contains a property _`client.server`_ which is an object OR _`params`_ which is an object, the test will pass. All other inputs will fail.
+![Test Config - Object Properties Input OR](https://github.com/trozlabs/zoinx/blob/main/images/objectInputOr.png)
+***
+
+This example shows for param _`options`_ it should be an object of type _`creds`_ with 3 required properties.
+1. _`email`_ is a string with the exact value 'some@eamil.com'. This is an array but can also be a regular expression.
+2. _`secret.password`_ is a string with a regular expression, can be 7 upper and lowercase alpha characters. (very week password)
+3. _`id`_ doesn't have a type defined but rather a validating function. Function should be a pure static function and must return true or false and can have any kind of validation within. Path to function is from project execution root. 
+
+![Test Config - Complex Object](https://github.com/trozlabs/zoinx/blob/main/images/objectComplextInput.png)
