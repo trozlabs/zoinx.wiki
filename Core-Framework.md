@@ -459,7 +459,7 @@ Integrations are only an organizational folder to place functionality for integr
 
 # Available with all 3 core concepts
 
-### APIError
+## APIError
 
 **File:** `APIError.js`  
 **Base:** `Error`
@@ -482,7 +482,7 @@ Sets **summary** by range: 1xx “Hold on”, 2xx “Here you go”, 3xx “Go a
 
 ***
 
-### APIResponse
+## APIResponse
 
 **File:** `APIResponse.js`
 
@@ -506,7 +506,7 @@ Standard response container for controller handlers. Data and errors are stored 
 
 ***
 
-### ResponseObj
+## ResponseObj
 
 **File:** `ResponseObj.js`
 
@@ -522,7 +522,7 @@ Static helpers for building JSON response objects (alternative to **APIResponse*
 
 ***
 
-### AppCache
+## AppCache
 
 **File:** `AppCache.js`  
 **Base:** `NodeCache` (node-cache)
@@ -539,7 +539,7 @@ In-memory cache with TTL. Extends **NodeCache** and keeps an internal time map f
 
 ***
 
-### SchemaOptions
+## SchemaOptions
 
 **File:** `SchemaOptions.js`  
 **Export:** Class named `SchemaOptionsDefault` (exported as `SchemaOptions` from core index)
