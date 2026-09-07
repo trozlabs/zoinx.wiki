@@ -234,7 +234,8 @@ static testConfig = {
 ***
 
 ## Testing DSL
-See Testing Framework DSL for details.
+See [Testing Framework DSL](https://github.com/trozlabs/zoinx/wiki/Testing-Framework-DSL) for details.
+
 ***
 
 ## Verify DSL Configuration
