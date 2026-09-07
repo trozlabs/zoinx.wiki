@@ -168,6 +168,7 @@ Features and Integrations do NOT have a domain and therefore don't extend from t
 - **`createDomainObject(dataObj)`** – Build an object from `getDomainTemplate()` and overlay `dataObj`.
 - **`getDomainTemplate()`** – Returns a default object from the domain’s Mongoose schema (property names and default types: string→'', number→0, object→{}, array→[], boolean→false; skips `created_user`/`updated_user`).
 
+****
 
 > **Function** $\textsf{\color{#ffda33}{get()}}$<br/>
 > Retrieves a document based on ID provided
