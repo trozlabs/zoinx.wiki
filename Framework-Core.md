@@ -1,3 +1,21 @@
+
+### Overview
+
+The Zoinx core provides:
+
+- **Service** – Business-logic layer that wraps a **Domain** (MongoDB/Mongoose) and exposes CRUD and query operations with telemetry.
+- **Controller** – HTTP layer that attaches **Route**s to a router, wraps handlers with **APIResponse**/error handling, and delegates to a **Service**.
+- **Domain** – Data-access layer that maps Service calls to Mongoose models (find, save, remove, find/count/deleteMany/updateMany).
+- **Route** / **RouteDef** – Declarative route configuration and loading of route modules.
+- **APIError** / **APIResponse** / **ResponseObj** – Standard error and response shapes for REST APIs.
+- **Model** – Base class for field-based data models (get/set, typing, JSON serialization).
+- **AppCache** – In-memory cache (extends `node-cache`) with TTL and eviction.
+- **SchemaOptions** – Default Mongoose schema options (timestamps, toJSON transform).
+
+All of these are re-exported from `zoinx/src/core` (see `index.js`).
+
+***
+
 There are 3 core concepts in Zoinx framework: Entities & Features & Integrations.
 
 These are in place to suggest how to organize an application and keep separation of concerns clean and easy to find. Entities & Features are the only areas used for defining external APIs. If an endpoint route is defined outside of these directories, Zoinx will not automatically pick them up and create the route.
@@ -35,8 +53,32 @@ When using the Zoinx CLI, this line will create all 6 entity files with the supp
     │   ├── controller.js
     │   └── statics.js
 
+***
+
 ### API Routes
 All entity controllers come with 5 routes defined covering the 4 CRUD operations plus a `find` operation. Find supports filtering, sorting, paging, offsets and specified properties to return if provided. Find will supply all properties of the entity if no `select` query param is supplied. 
+
+**File:** `Route.js`
+
+Plain configuration object for a single HTTP route.
+
+**Properties (defaults)**
+
+| Property | Default | Purpose |
+|----------|--------|--------|
+| **method** | `'get'` | HTTP method (e.g. get, post, put, delete). |
+| **path** | `'/'` | Path (e.g. `'/:id'`). |
+| **handler** | `null` | Function or string name of Controller method. |
+| **before** | `[]` | Middleware(s) run before the handler. |
+| **after** | `[]` | Reserved. |
+| **enabled** | `true` | Whether the route is active. |
+
+### Constructor
+
+- **`constructor(config)`** – Overrides only the properties present in `config`; others keep class defaults.
+
+At registration time, Controller adds: **`router`** (returned by `router[method](...)`), **`controller`**, and **`handler`** (the wrapped handler).
+
 
 Within `index.js`, routes are defined and shouldn't be changed unless multiple routes are desired. The route shown below is the default manner they are defined and all other files, service, domain, etc., will need to be in the same folder as the `index.js` & `route.js`.
 ```js
