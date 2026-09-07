@@ -138,10 +138,37 @@ Services when used in conjunction with a domain, provide many pieces of function
 Features and Integrations do NOT have a domain and therefore don't extend from the Service class.
 
 
+**Constructor**
+- **`constructor(domainPath)`**  
+  - `domainPath`: string path to a Domain class module (required and instantiated as `new Maindomain()`), or an existing Domain instance (object).  
+  - Creates a logger and stores the domain.
+
+**Properties**
+
+- **`domain`** (getter) – The wrapped Domain instance.
+
+**CRUD and query methods**
+
+| Method | Purpose |
+|--------|--------|
+| **`get(id)`** | Get one record by id, or list (no id) via `domain.list().where()`. |
+| **`save(body, session, id)`** | Create (no id) or update (with id). Requires `session.user` unless `RBA_ALLOW_NOAUTH` is set. Sets `created_user`/`updated_user`. |
+| **`remove(id, session)`** | Delete one record by id. |
+| **`getFindQueryParams(req)`** | Parse `req.query` into `{ filters, sorters, select, limit, offset }` using Zoinx `Filter`, `Sort`, `SelectInclude`. Requires at least `fields` or `filters`. Default `limit` 1000, `offset` 0. Throws **APIError** 400 if invalid. |
+| **`find(queryParams)`** | Run a find with filters, sort, select, limit, offset. |
+| **`count(queryParams)`** | Same as find but returns `{ count }` from countDocuments. |
+| **`distinctList(propName)`** | Distinct values for a property. |
+| **`insertMany(rawObjects)`** | Bulk insert (ordered: false, populate: null). |
+| **`updateMany(queryParams, updateValue)`** | Update many documents matching queryParams with `$set`. |
+| **`deleteMany(queryParams)`** | Delete many matching queryParams. |
+
+**Helpers**
+
+- **`addFunctionMixin({}, ...mixins)`** – Attach functions as prototype methods (by `mixin.name`).
+- **`createDomainObject(dataObj)`** – Build an object from `getDomainTemplate()` and overlay `dataObj`.
+- **`getDomainTemplate()`** – Returns a default object from the domain’s Mongoose schema (property names and default types: string→'', number→0, object→{}, array→[], boolean→false; skips `created_user`/`updated_user`).
 
 
-### Service Functions, Provided
-***
 > **Function** $\textsf{\color{#ffda33}{get()}}$<br/>
 > Retrieves a document based on ID provided
 
