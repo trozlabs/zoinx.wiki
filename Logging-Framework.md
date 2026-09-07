@@ -65,7 +65,7 @@ These are raw escape codes and can be used directly if needed.
 
 ***
 
-# `logger/Color` and `logger/Colors` (level colors)
+## `logger/Color` and `logger/Colors` (level colors)
 
 **File:** `logger/Color.js`  
 **Exports:**
@@ -79,7 +79,6 @@ Provides centralized ANSI color settings and a proxy that maps log levels to col
 - **`FG`** / **`BG`** – Foreground/background color maps with standard 8‑color palette.
 
 **`Color` (Proxy)**
-
 - Base structure includes:
   - Global color constants (`RESET`, `BRIGHT`, `DIM`, etc.).
   - Level color mappings:
@@ -98,7 +97,7 @@ Used heavily by `logger/Log` to colorize the level portion of a log line.
 
 ***
 
-# `logger/util` (logging utilities)
+## `logger/util` (logging utilities)
 
 **File:** `logger/util.js`
 
@@ -155,7 +154,7 @@ Utility functions used across the logging system for system info, config managem
 
 ***
 
-# `logger/WatchedFile` (observable file)
+## `logger/WatchedFile` (observable file)
 
 **File:** `logger/WatchedFile.js`  
 **Base:** `EventEmitter`  
@@ -181,7 +180,7 @@ Typically used by `Logger` when a `configFile` is configured, to keep logger con
 
 ***
 
-# `logger/StreamCollector` (intercepting streams)
+## `logger/StreamCollector` (intercepting streams)
 
 **File:** `logger/StreamCollector.js`  
 **Export:** `module.exports = function StreamCollector(...)`
@@ -211,7 +210,7 @@ The override:
 
 ***
 
-# `logger/Log` (log entry model)
+## `logger/Log` (log entry model)
 
 **File:** `logger/Log.js`  
 **Export:** `module.exports = Log`
@@ -219,7 +218,6 @@ The override:
 Represents a single log entry with metadata (system info, logger info, timestamp), plus multiple representations (ANSI line, plain line, JSON).
 
 **Fields**
-
 Public properties:
 - **`id`** – `crypto.randomUUID()`.
 - **`app`** – unused field (logger’s app name is taken from `logger.app`).
@@ -260,7 +258,7 @@ Public properties:
 
 ***
 
-# `logger/Logger` (structured logger)
+## `logger/Logger` (structured logger)
 
 **File:** `logger/Logger.js`  
 **Export:** `module.exports = Logger`
