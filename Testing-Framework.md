@@ -531,7 +531,7 @@ This exercises `AppStatics.StringToBoolean` and `AppStatics.ObjectsDiff` with th
 
 ***
 
-## Summary
+# Summary
 
 | Concept | Purpose |
 |--------|----------|
