@@ -234,61 +234,7 @@ static testConfig = {
 ***
 
 ## Testing DSL
-Configuration based testing is at the core of Unified Testing and to provide the flexibility needed, we have created a Domain Specific Language (DSL). This DSL is heavily based on Regular Expressions so if a developer is accustomed to RegExp use will seem understandable. If a developer is new to RegExp it might seem difficult. This guide aims to be helpful to both audiences. 
-
-Unified Testing is used to check input/output data types and can also validate those incoming and out going values. This is not just an IDE trick transpiling to real JS that loses all "extra" functionality. Unified Testing provides useful information on what is happening with methods in regular testing approaches but also at runtime in any environment. 
-
-Here is an example of simple data type checking for a function with 1 input param and 1 possible result.
-```js
-static testConfig = {
-    'simpleFunction': {
-        input: ['numb1=><number>'],
-        output: ['result=><number>']
-    }
-}
-```
-
-> [!important]  
-> If a test fails and ${\textsf{\color{orange}consoleOut}}$ is on, a message similar to the below will appear in the console.
-```css
-INFO: [TEST] [12/31/1999, 11:59:59 PM] [MyClass.simpleFunction] -- ********** Function parameters for simpleFunction passed 0 of 1 tests. ********** 
-```
-***
-
-## Testing Input Parameters
-
-Why do we test input parameters? We want to know the data sent to a method/function is the type expected but Unified Testing can also check the actual values. This validation will help to catch unexpected values that might be an edge case or environment specific data.
-
-This example shows for param _`name`_ it should be of type _`string`_ but it also has an array of accepted values. If the name coming in does not match, exactly, any of those options (OR), the test will fail.
-![Test Config - String Array Input](https://github.com/trozlabs/zoinx/blob/main/images/stringArrayInput.png)
-***
-
-This example shows for param _`name`_ it should be of type _`string`_ but it also has an array of rejected values. If the name coming in matches, exactly, any of those options (OR), the test will not fail.
-![Test Config - String Array Input Rejected](https://github.com/trozlabs/zoinx/blob/main/images/stringArrayInputRejected.png)
-***
-
-This example shows for param _`name`_ it should be of type _`number`_ but it also has an array of accepted values. If the name coming in does not match, exactly, any of those options (OR), the test will fail.
-![Test Config - Number Array Input](https://github.com/trozlabs/zoinx/blob/main/images/numberArrayInput.png)
-***
-
-This example shows for param _`projName`_ it should be of type _`string`_ and has a regular expression defined. The name can only be a lowercase alphanumeric followed by 1-127 characters that can be lowercase alphanumeric or a hypen or underscope, anything else will fail.
-![Test Config - Regular Expression Input](https://github.com/trozlabs/zoinx/blob/main/images/stringREinput.png)
-***
-
-This example shows for param _`req`_ it should be an object of type _`IncomingMessage`_ but it also specified object properties. If the IncomingMessage object contains a property _`client.server`_ which is an object AND _`params`_ which is an object, the test will pass. All other inputs will fail.
-![Test Config - Object Properties Input AND](https://github.com/trozlabs/zoinx/blob/main/images/objectInputAnd.png)
-***
-
-This example shows for param _`req`_ it should be an object of type _`IncomingMessage`_ but it also specified object properties. If the IncomingMessage object contains a property _`client.server`_ which is an object OR _`params`_ which is an object, the test will pass. All other inputs will fail.
-![Test Config - Object Properties Input OR](https://github.com/trozlabs/zoinx/blob/main/images/objectInputOr.png)
-***
-
-This example shows for param _`options`_ it should be an object of type _`creds`_ with 3 required properties.
-1. _`email`_ is a string with the exact value 'some@eamil.com'. This is an array but can also be a regular expression.
-2. _`secret.password`_ is a string with a regular expression, can be 7 upper and lowercase alpha characters. (very week password)
-3. _`id`_ doesn't have a type defined but rather a validating function. Function should be a pure static function and must return true or false and can have any kind of validation within. Path to function is from project execution root. 
-
-![Test Config - Complex Object](https://github.com/trozlabs/zoinx/blob/main/images/objectComplextInput.png)
+See Testing Framework DSL for details.
 ***
 
 ## Verify DSL Configuration
