@@ -65,6 +65,60 @@ Unified testing can produce a lot of useful data but it can also be a lot of dat
 
 ***
 
+### TestHarness
+`TestHarness` wraps a class or function so that when methods are called, the framework:
+
+1. Runs the real method.
+2. Builds a test record from the method’s `testConfig` and the actual arguments/return value.
+3. Validates **input** parameters (types, optional/required, accepted/rejected values).
+4. Validates **output** (return type and optional expected value).
+5. Can send the result to Kafka and/or log it.
+
+#### Wrapping a class
+
+```javascript
+const { TestHarness } = require('zoinx/testing');
+const Service = require('zoinx/...');
+
+module.exports = TestHarness(class MyService extends Service {
+    static testConfig = {
+        myMethod: {
+            input: ['id=><string>', 'options?=><object>'],
+            output: ['result=><object>']
+        }
+    }
+
+    myMethod(id, options) {
+        // ...
+    }
+});
+```
+
+- Only methods listed in `static testConfig` are instrumented.
+- The class (or its prototype) is wrapped so that when those methods run, the test logic runs as well.
+
+#### Wrapping a static function
+
+```javascript
+const { TestHarness } = require('zoinx/testing');
+
+module.exports = TestHarness(function add(a, b) {
+    return a + b;
+}, {
+    add: {
+        input: ['a=><number>', 'b=><number>'],
+        output: ['result=><number, expectedOut=:["${a} + ${b}"]>']
+    }
+});
+```
+
+#### Wrapping a standalone function with inline config
+
+For a single function, you can pass the function and (if needed) a second argument as the `testConfig` object keyed by function name. Classes usually define `static testConfig` on the class itself.
+
+
+***
+
 ### Testing DSL
 Configuration based testing is at the core of Unified Testing and to provide the flexibility needed, we have created a Domain Specific Language (DSL). This DSL is heavily based on Regular Expressions so if a developer is accustomed to RegExp use will seem understandable. If a developer is new to RegExp it might seem difficult. This guide aims to be helpful to both audiences. 
 
