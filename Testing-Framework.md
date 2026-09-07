@@ -77,7 +77,6 @@ In `src/AppConfig.js`, `initTesting()` sets `global.testingConfig` by environmen
 
 Any process that uses these (app, Zoinx CLI, TestRunner) gets the same testing configuration.
 
-
 ***
 
 ### TestHarness
@@ -130,6 +129,21 @@ module.exports = TestHarness(function add(a, b) {
 **Wrapping a standalone function with inline config**
 
 For a single function, you can pass the function and (if needed) a second argument as the `testConfig` object keyed by function name. Classes usually define `static testConfig` on the class itself.
+
+***
+
+### Adding testing to a new class or function
+1. **Wrap** the export with `TestHarness`:
+   - `module.exports = TestHarness(MyClass);` or
+   - `module.exports = TestHarness(myFunction, testConfig);`
+2. **Define** `static testConfig` (on the class) or pass config for the function:
+   - For each method: `input` array and `output` array using the `paramName?=><type,...>` syntax.
+3. **Optional**: Add scenario JSON under `src/scenarios/` or under the entity/feature and run with:
+   - `npm run run-scenario-test` or
+   - `node ./bin/TestRunner.js .env.local usedb 'rssf--/path/to/scenario.json'`
+
+Ensure the app (or TestRunner) has loaded config so that `initTesting()` has run and `global.testingConfig.isTestingEnabled` is true for your environment.
+
 
 ***
 
