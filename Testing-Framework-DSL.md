@@ -33,7 +33,7 @@ INFO: [TEST] [12/31/1999, 11:59:59 PM] [MyClass.simpleFunction] -- ********** Fu
 
 ---
 
-## Config string format (grammar)
+# Config string format (grammar)
 
 Each entry in `input` or `output` is a **config string** with this structure:
 
